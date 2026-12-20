@@ -145,6 +145,22 @@ h2 { font-size: 1.35rem; }
 .match-col { display: grid; gap: 12px; align-content: start; }
 .answer.match { text-align: center; font-size: 1.25rem; }
 
+/* Schreibfragen */
+.lboxes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 6px; cursor: text; }
+.lbox {
+  width: 44px; height: 54px; border: 3px solid #cfe0f5; border-radius: 10px; background: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 1.7rem; font-weight: 800;
+}
+.lbox.filled { border-color: #9cc0ea; }
+.lbox.cursor { border-color: var(--accent); }
+.lbox.sep { border: none; background: none; width: 18px; }
+.lboxes.right .lbox:not(.sep) { border-color: var(--good); background: #e3f7ec; }
+.lboxes.wrong .lbox:not(.sep) { border-color: var(--bad); background: #fde6e3; }
+.write-count { text-align: center; }
+.write-count.over { color: var(--bad); font-weight: 700; }
+.write-input { display: block; margin: 8px auto; width: min(420px, 100%); }
+@media (max-width: 600px) { .lbox { width: 34px; height: 44px; font-size: 1.3rem; } }
+
 .feedback {
   margin-top: 22px; padding: 18px 20px; border-radius: var(--radius); text-align: center;
   animation: slide .3s ease; display: flex; flex-direction: column; align-items: center; gap: 6px;

@@ -3,6 +3,7 @@ import * as sync from "./sync.js";
 import * as sound from "./sound.js";
 
 const ROUND_SIZE = 10;
+const WRITE_PER_ROUND = 3;   // Schreibfragen pro Runde
 const STICKERS_PER_SECTION = 4;
 const root = document.getElementById("app");
 let topics = [];          // geladene Themenpakete
@@ -219,7 +220,7 @@ const views = {
         body,
       ),
     );
-    renderQuestion(q, body, (correct) => onAnswered(item, correct, body));
+    renderQuestion(q, body, (correct, extra) => onAnswered(item, correct, body, extra));
     return wrapEl;
   },
 
@@ -405,7 +406,13 @@ function pickQuestions(topic, sectionId) {
     return { q, score: prio + Math.random() * 1.2 };
   });
   scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, Math.min(ROUND_SIZE, pool.length)).map((x) => x.q);
+  const size = Math.min(ROUND_SIZE, pool.length);
+  // In jeder Runde ein paar Schreibfragen (Rechtschreibung üben), Rest gemischt
+  const writes = scored.filter((x) => x.q.type === "write").slice(0, Math.min(WRITE_PER_ROUND, size));
+  const others = scored.filter((x) => x.q.type !== "write").slice(0, size - writes.length);
+  const picked = [...others, ...writes];
+  if (picked.length < size) picked.push(...scored.filter((x) => !picked.includes(x)).slice(0, size - picked.length));
+  return shuffle(picked).map((x) => x.q);
 }
 
 function startRound(topic, sectionId, replace = false) {
@@ -428,9 +435,12 @@ function startRound(topic, sectionId, replace = false) {
 function renderQuestion(q, body, done) {
   if (q.visual) body.append(h("div", { class: "q-visual" }, q.visual));
   if (q.type === "tf") body.append(h("div", { class: "q-kicker" }, "Richtig oder falsch?"));
+  if (q.type === "write") body.append(h("div", { class: "q-kicker" }, "✏️ Schreib die Antwort!"));
   body.append(h("h2", { class: "q-prompt" }, q.prompt));
 
-  if (q.type === "mc" || q.type === "tf") {
+  if (q.type === "write") {
+    renderWrite(q, body, done);
+  } else if (q.type === "mc" || q.type === "tf") {
     const opts = q.type === "tf"
       ? [{ label: "👍 Richtig", value: true }, { label: "👎 Falsch", value: false }]
       : shuffle(q.options).map((o) => ({ label: o, value: o }));
@@ -492,7 +502,61 @@ function renderQuestion(q, body, done) {
   }
 }
 
-function onAnswered(item, correct, body) {
+// ---------- Schreibfragen ----------
+const isSep = (c) => c === " " || c === "-";
+const lettersOnly = (str) => [...String(str)].filter((c) => !isSep(c)).join("");
+
+function renderWrite(q, body, done) {
+  const answer = q.answer;
+  const chars = [...answer];
+  const letterCount = chars.filter((c) => !isSep(c)).length;
+  const boxes = chars.map((c) => isSep(c)
+    ? h("span", { class: "lbox sep" }, c === "-" ? "-" : "")
+    : h("span", { class: "lbox" }));
+  const letterBoxes = boxes.filter((b) => !b.classList.contains("sep"));
+  const input = h("input", {
+    class: "big-input write-input", autocomplete: "off", autocapitalize: "off", autocorrect: "off",
+    spellcheck: "false", maxlength: chars.length + 3, "aria-label": "Deine Antwort",
+  });
+  const check = h("button", { class: "btn primary big" }, "Prüfen ✔");
+  const update = () => {
+    const typed = [...lettersOnly(input.value)];
+    letterBoxes.forEach((b, i) => {
+      b.textContent = typed[i] || "";
+      b.classList.toggle("filled", !!typed[i]);
+    });
+    letterBoxes.forEach((b, i) => b.classList.toggle("cursor", i === typed.length));
+    counter.textContent = `${Math.min(typed.length, 99)} von ${letterCount} Buchstaben`;
+    counter.classList.toggle("over", typed.length > letterCount);
+  };
+  const counter = h("div", { class: "hint write-count" });
+  let locked = false;
+  const submit = () => {
+    if (locked) return;
+    const typed = lettersOnly(input.value.trim());
+    if (!typed) { input.focus(); return; }
+    locked = true;
+    input.disabled = true; check.style.display = "none";
+    const accepted = [answer, ...(q.accept || [])].map(lettersOnly);
+    const exact = accepted.includes(typed);
+    const caseOnly = !exact && accepted.some((a) => a.toLowerCase() === typed.toLowerCase());
+    const correct = exact || caseOnly;
+    body.querySelector(".lboxes").classList.add(correct ? "right" : "wrong");
+    done(correct, caseOnly ? { note: `Achte auf die Groß- und Kleinschreibung: „${answer}“` } : null);
+  };
+  input.addEventListener("input", update);
+  // preventDefault: sonst löst dieselbe Enter-Taste gleich auch „Weiter“ aus
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+  check.addEventListener("click", submit);
+  body.append(
+    h("div", { class: "lboxes", onclick: () => input.focus() }, boxes),
+    counter, input, h("div", { class: "row-btns" }, check),
+  );
+  update();
+  setTimeout(() => input.focus(), 80);
+}
+
+function onAnswered(item, correct, body, extra) {
   const firstTry = !item.retry;
   store.recordAnswer(round.topic.id, item.q.id, correct, firstTry);
   item.ok = correct;
@@ -513,17 +577,18 @@ function onAnswered(item, correct, body) {
   if (starsEl) starsEl.textContent = "⭐ " + store.totalStars();
 
   const q = item.q;
-  const solution = q.type === "tf" ? (q.answer ? "Richtig" : "Falsch") : q.type === "mc" ? q.answer : null;
+  const solution = q.type === "tf" ? (q.answer ? "Richtig" : "Falsch") : (q.type === "mc" || q.type === "write") ? q.answer : null;
   const next = h("button", { class: "btn primary big", onclick: () => nextQuestion() }, round.pos + 1 < round.queue.length ? "Weiter ➜" : "Fertig 🏁");
   body.append(h("div", { class: "feedback " + (correct ? "good" : "bad") },
     h("div", { class: "fb-title" }, correct ? (firstTry ? "Super! +2 ⭐" : "Jetzt stimmt's! +1 ⭐") : "Nicht ganz."),
     !correct && solution ? h("div", { class: "fb-solution" }, "Richtig ist: ", h("strong", {}, solution)) : null,
+    extra && extra.note ? h("div", { class: "fb-solution" }, extra.note) : null,
     q.explain ? h("p", {}, q.explain) : null,
     !correct && firstTry ? h("p", { class: "hint" }, "Diese Frage kommt gleich noch einmal.") : null,
     next,
   ));
   setTimeout(() => next.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
-  next.focus({ preventScroll: true });
+  setTimeout(() => next.focus({ preventScroll: true }), 300);
 }
 
 function nextQuestion() {

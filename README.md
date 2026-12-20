@@ -18,6 +18,7 @@ Lernquiz für Kinder mit Sternen, Stickern, Urkunden und Lernfortschritt. Läuft
 | `mc` | `prompt`, `options` (3), `answer`, optional `visual` (Emoji) |
 | `tf` | `prompt` (Aussage), `answer` (`true`/`false`) |
 | `match` | `prompt`, `pairs` (Liste von `[links, rechts]`) |
+| `write` | `prompt`, `answer` (Wort zum Eintippen, Buchstaben werden als Kästchen angezeigt), optional `accept` (weitere richtige Schreibweisen). Groß-/Kleinschreibung zählt als richtig, wird aber angemerkt. Pro Runde kommen bis zu 3 Schreibfragen vor. |
 
 Jede Frage hat `id`, `section` und `explain` (wird nach der Antwort gezeigt).
 
