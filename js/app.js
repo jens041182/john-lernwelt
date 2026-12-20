@@ -273,7 +273,18 @@ const views = {
     const nameInput = h("input", { class: "input", value: s.name, maxlength: 20 });
     const codeInput = h("input", { class: "input", placeholder: "XXXX-XXXX-XXXX-XXXX", autocomplete: "off" });
     const codeMsg = h("p", { class: "hint" });
-    const tokenInput = h("input", { class: "input", type: "text", placeholder: s.ghToken ? "eingetragen (zum Ändern neuen Schlüssel einfügen)" : "github_pat_…", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false" });
+    // Mehrzeiliges Feld, damit der ganze Schlüssel sichtbar ist und Tippfehler auffallen
+    const tokenInput = h("textarea", { class: "input token", rows: 3, placeholder: "github_pat_…", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false" });
+    tokenInput.value = s.ghToken || "";
+    const tokenCount = h("p", { class: "hint token-count" });
+    const updateCount = () => {
+      const t = store.cleanToken(tokenInput.value);
+      const ok = t.startsWith("github_pat_") && t.length === 93;
+      tokenCount.textContent = `${t.length} von 93 Zeichen` + (t && !t.startsWith("github_pat_") ? " · muss mit „github_pat_“ beginnen" : "") + (ok ? " ✔" : "");
+      tokenCount.style.color = ok ? "var(--good)" : "";
+    };
+    tokenInput.addEventListener("input", updateCount);
+    updateCount();
     const st = sync.getStatus();
     const statusText = !sync.enabled() ? "Noch nicht eingerichtet: Fortschritt wird nur auf diesem Gerät gespeichert."
       : st.status === "ok" ? `Abgeglichen${st.lastSync ? " um " + new Date(st.lastSync).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""}.`
@@ -339,7 +350,8 @@ const views = {
             h("p", { class: "hint" }, s.ghToken
               ? "GitHub-Schlüssel ist auf diesem Gerät eingetragen. Auf beiden Geräten muss derselbe Schlüssel stehen."
               : "Trag hier den GitHub-Schlüssel ein (beginnt mit github_pat_). Auf beiden Geräten derselbe Schlüssel."),
-            h("div", { class: "inline" }, tokenInput,
+            tokenInput, tokenCount,
+            h("div", { class: "inline" },
               h("button", { class: "btn", onclick: async () => {
                 const t = tokenInput.value.trim();
                 if (!t) { codeMsg.textContent = "Bitte den Schlüssel einfügen."; return; }
