@@ -3,10 +3,10 @@
 // Datenbank über die Sicherheitsregeln (siehe firestore.rules).
 // Solange apiKey leer ist, speichert die App nur auf dem Gerät.
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
+  apiKey: "AIzaSyArqSBif2Z7hTyGey6JhVgGqJQgDkk9l2k",
+  authDomain: "johns-lernwelt-f3ecc.firebaseapp.com",
+  projectId: "johns-lernwelt-f3ecc",
+  storageBucket: "johns-lernwelt-f3ecc.firebasestorage.app",
+  messagingSenderId: "910307207084",
+  appId: "1:910307207084:web:2c1f4bf98534d8dcd93c09",
 };

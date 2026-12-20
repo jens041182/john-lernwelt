@@ -1,5 +1,5 @@
 // Offline-Unterstützung: App-Dateien aus dem Cache, Themen immer zuerst frisch aus dem Netz.
-const VERSION = "lernwelt-v1.0.0";
+const VERSION = "lernwelt-v1.0.1";
 const SHELL = [
   "./",
   "index.html",
