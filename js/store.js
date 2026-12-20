@@ -80,7 +80,14 @@ export function setSound(on) { state.sound = !!on; save(); }
 export function setFamilyCode(code) { state.familyCode = code; save(); }
 
 // Zugangsschlüssel für das GitHub-Daten-Repository (nur auf diesem Gerät gespeichert)
-export function setGhToken(token) { state.ghToken = (token || "").trim(); save(); }
+// Leerzeichen, Zeilenumbrüche und unsichtbare Zeichen entfernen; falls mehr Text mitkopiert
+// wurde, nur den eigentlichen Schlüssel (github_pat_… bzw. ghp_…) übernehmen.
+export function cleanToken(token) {
+  const t = String(token || "").replace(/[\s\u200B-\u200D\uFEFF]+/g, "");
+  const m = t.match(/(github_pat_[A-Za-z0-9_]+|ghp_[A-Za-z0-9]+)/);
+  return m ? m[1] : t;
+}
+export function setGhToken(token) { state.ghToken = cleanToken(token); save(); }
 
 export function totalStars() {
   return Object.values(state.devices).reduce((sum, d) => sum + (d.stars || 0), 0);

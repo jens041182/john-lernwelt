@@ -62,7 +62,12 @@ function ghHeaders() {
 async function ghRead() {
   const res = await fetch(`${ghUrl()}?ref=${githubData.branch || "main"}&t=${Date.now()}`, { headers: ghHeaders(), cache: "no-store" });
   if (res.status === 404) return { data: null, sha: undefined };
-  if (res.status === 401) throw new Error("Der GitHub-Schlüssel ist ungültig oder abgelaufen.");
+  if (res.status === 401) {
+    const t = store.get().ghToken || "";
+    const hint = t.startsWith("github_pat_") && t.length === 93 ? "Länge stimmt (93 Zeichen), aber GitHub lehnt ihn ab: evtl. ein vertauschtes Zeichen."
+      : `Er hat ${t.length} Zeichen und beginnt mit „${t.slice(0, 11)}“, erwartet sind 93 Zeichen mit „github_pat_“ am Anfang.`;
+    throw new Error(`Der GitHub-Schlüssel ist ungültig oder abgelaufen. ${hint}`);
+  }
   if (res.status === 403) throw new Error("Der GitHub-Schlüssel hat keinen Zugriff auf das Daten-Repository.");
   if (!res.ok) throw new Error(`Lesen fehlgeschlagen (HTTP ${res.status})`);
   const file = await res.json();

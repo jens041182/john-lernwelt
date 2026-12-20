@@ -273,7 +273,7 @@ const views = {
     const nameInput = h("input", { class: "input", value: s.name, maxlength: 20 });
     const codeInput = h("input", { class: "input", placeholder: "XXXX-XXXX-XXXX-XXXX", autocomplete: "off" });
     const codeMsg = h("p", { class: "hint" });
-    const tokenInput = h("input", { class: "input", type: "password", placeholder: s.ghToken ? "•••••••• (eingetragen)" : "github_pat_…", autocomplete: "off" });
+    const tokenInput = h("input", { class: "input", type: "text", placeholder: s.ghToken ? "eingetragen (zum Ändern neuen Schlüssel einfügen)" : "github_pat_…", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false" });
     const st = sync.getStatus();
     const statusText = !sync.enabled() ? "Noch nicht eingerichtet: Fortschritt wird nur auf diesem Gerät gespeichert."
       : st.status === "ok" ? `Abgeglichen${st.lastSync ? " um " + new Date(st.lastSync).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""}.`
