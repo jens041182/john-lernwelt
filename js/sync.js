@@ -1,15 +1,16 @@
-// Abgleich des Spielstands über Firebase Firestore.
+// Abgleich des Spielstands über Firestore, direkt über die REST-Schnittstelle
+// (kein Firebase-SDK, keine Anmeldung: Der Kinderfilter auf dem Fire-Tablet
+// blockiert die Google-Anmeldung und die Streaming-Verbindung des SDK).
 // Dokument: families/{Familien-Code} mit { data: JSON-Text, updatedAt }.
 import { firebaseConfig } from "./config.js";
 import * as store from "./store.js";
 
-let fb = null;        // geladene SDK-Funktionen + db
 let status = "aus";   // aus | verbinde | ok | offline | fehler
 let lastError = "";
 let timer = null;
 const listeners = new Set();
 
-export const enabled = () => !!firebaseConfig.apiKey;
+export const enabled = () => !!(firebaseConfig.apiKey && firebaseConfig.projectId);
 export const getStatus = () => ({ status, lastError, lastSync: store.get().lastSync });
 export function onStatus(fn) { listeners.add(fn); }
 function setStatus(s, err = "") {
@@ -17,19 +18,64 @@ function setStatus(s, err = "") {
   for (const fn of listeners) fn(getStatus());
 }
 
-async function init() {
-  if (fb) return fb;
-  // Firebase liegt gebündelt in der App (js/vendor/firebase.js),
-  // damit Kinderfilter keine fremde Skript-Adresse blockieren.
-  const fs = await import("./vendor/firebase.js");
-  const app = fs.initializeApp(firebaseConfig);
-  // Keine Anmeldung nötig: Der 16-stellige Familien-Code ist der Schlüssel.
-  // (Der Kinderfilter auf dem Fire-Tablet blockiert die Google-Anmeldung.)
-  fb = { db: fs.getFirestore(app), fs };
-  return fb;
+function docUrl(code, params = {}) {
+  const base = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/families/${code}`;
+  const q = new URLSearchParams({ key: firebaseConfig.apiKey, ...params });
+  return `${base}?${q}`;
 }
 
-// Lokalen und entfernten Stand zusammenführen und beidseitig speichern.
+async function readRemote(code) {
+  const res = await fetch(docUrl(code), { cache: "no-store" });
+  if (res.status === 404) return { data: null, updateTime: null };
+  if (!res.ok) throw new Error(`Lesen fehlgeschlagen (HTTP ${res.status})`);
+  const doc = await res.json();
+  let data = null;
+  try { data = JSON.parse(doc.fields?.data?.stringValue || "null"); } catch { data = null; }
+  return { data, updateTime: doc.updateTime };
+}
+
+// Schreibt nur, wenn das Dokument seit dem Lesen unverändert ist (sonst neuer Versuch)
+async function writeRemote(code, shared, updateTime) {
+  const pre = updateTime ? { "currentDocument.updateTime": updateTime } : { "currentDocument.exists": "false" };
+  const res = await fetch(docUrl(code, pre), {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ fields: {
+      data: { stringValue: JSON.stringify(shared) },
+      updatedAt: { integerValue: String(Date.now()) },
+    } }),
+  });
+  if (res.ok) return true;
+  if (res.status === 400 || res.status === 409 || res.status === 412) return false; // jemand war schneller
+  throw new Error(`Speichern fehlgeschlagen (HTTP ${res.status})`);
+}
+
+async function syncOnce() {
+  if (!enabled()) { setStatus("aus"); return false; }
+  if (!navigator.onLine) { setStatus("offline"); return false; }
+  setStatus("verbinde");
+  try {
+    const code = store.get().familyCode;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const remote = await readRemote(code);
+      const merged = store.sharedPart(store.merge(store.get(), remote.data));
+      if (await writeRemote(code, merged, remote.updateTime)) {
+        store.applyShared(merged);
+        setStatus("ok");
+        return true;
+      }
+    }
+    throw new Error("Zu viele gleichzeitige Änderungen, bitte gleich nochmal versuchen");
+  } catch (e) {
+    console.warn("Abgleich fehlgeschlagen", e);
+    const msg = String((e && e.message) || e);
+    const blocked = /Failed to fetch|NetworkError|Load failed/i.test(msg);
+    setStatus(navigator.onLine ? "fehler" : "offline",
+      blocked ? "Keine Verbindung zu firestore.googleapis.com (vielleicht vom Kinderfilter blockiert)" : msg);
+    return false;
+  }
+}
+
 // Läuft schon ein Abgleich, wird danach genau ein weiterer angehängt.
 let running = null;
 let again = false;
@@ -41,33 +87,6 @@ export async function syncNow() {
     return ok;
   })();
   try { return await running; } finally { running = null; }
-}
-
-async function syncOnce() {
-  if (!enabled()) { setStatus("aus"); return false; }
-  if (!navigator.onLine) { setStatus("offline"); return false; }
-  setStatus("verbinde");
-  try {
-    const { db, fs } = await init();
-    const code = store.get().familyCode;
-    const ref = fs.doc(db, "families", code);
-    await fs.runTransaction(db, async (tx) => {
-      const snap = await tx.get(ref);
-      let remote = null;
-      if (snap.exists()) {
-        try { remote = JSON.parse(snap.data().data); } catch { remote = null; }
-      }
-      const merged = store.sharedPart(store.merge(store.get(), remote));
-      tx.set(ref, { data: JSON.stringify(merged), updatedAt: Date.now() });
-      store.applyShared(merged);
-    });
-    setStatus("ok");
-    return true;
-  } catch (e) {
-    console.warn("Abgleich fehlgeschlagen", e);
-    setStatus(navigator.onLine ? "fehler" : "offline", String(e && e.message || e));
-    return false;
-  }
 }
 
 // Abgleich kurz verzögert anstoßen (z. B. nach jeder Runde)

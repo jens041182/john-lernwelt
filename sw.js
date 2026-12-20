@@ -1,5 +1,5 @@
 // Offline-Unterstützung: Dateien zuerst aus dem Netz, ohne Internet aus dem Cache.
-const VERSION = "lernwelt-v1.0.4";
+const VERSION = "lernwelt-v1.0.5";
 const SHELL = [
   "./",
   "index.html",
@@ -10,7 +10,6 @@ const SHELL = [
   "js/sync.js",
   "js/sound.js",
   "js/config.js",
-  "js/vendor/firebase.js",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "topics/index.json",
