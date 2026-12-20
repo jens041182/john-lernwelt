@@ -1,5 +1,5 @@
 // Offline-Unterstützung: Dateien zuerst aus dem Netz, ohne Internet aus dem Cache.
-const VERSION = "lernwelt-v1.1.2";
+const VERSION = "lernwelt-v1.1.3";
 const SHELL = [
   "./",
   "index.html",
@@ -31,7 +31,9 @@ self.addEventListener("activate", (e) => {
 async function networkFirst(req) {
   const cache = await caches.open(VERSION);
   try {
-    const res = await fetch(req);
+    // "no-cache": am Browser-Zwischenspeicher vorbei beim Server nachfragen,
+    // damit nach einem Update alle Dateien gleichzeitig neu sind.
+    const res = await fetch(req, { cache: "no-cache" });
     if (res.ok) cache.put(req, res.clone());
     return res;
   } catch {
