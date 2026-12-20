@@ -750,14 +750,14 @@
    "id": "e12",
    "section": "eichhoernchen",
    "type": "mc",
-   "prompt": "Wo baut das Eichhörnchen sein Nest?",
+   "prompt": "Lies genau! Wo baut das Eichhörnchen sein Nest? Im …",
    "options": [
-    "Oben im Baumwipfel",
-    "In einem Bau unter der Erde",
-    "Im Teich"
+    "Baumwipfel",
+    "Baumkrone",
+    "Baumspitze"
    ],
-   "answer": "Oben im Baumwipfel",
-   "explain": "Es baut sein Nest aus Zweigen und Ästen oben im Baum. Innen polstert es das Nest mit Gras, Blättern, Moos und Haaren aus."
+   "answer": "Baumwipfel",
+   "explain": "Im Text steht: Es baut sein Nest im Baumwipfel, aus Zweigen und Ästen. Innen polstert es das Nest mit Gras, Blättern, Moos und Haaren aus."
   },
   {
    "id": "f1",
