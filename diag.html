@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbindungstest</title>
+<style>body{font-family:system-ui,sans-serif;padding:16px;font-size:18px}td{padding:6px 10px;border-bottom:1px solid #ddd}.ok{color:#1a7f37;font-weight:700}.no{color:#c62828;font-weight:700}</style>
+</head><body>
+<h1>Verbindungstest</h1>
+<p>Bitte warten, bis überall ein Ergebnis steht, und dann einen Screenshot machen.</p>
+<table id="t"></table>
+<p id="ua" style="color:#777;font-size:13px"></p>
+<script>
+const tests = [
+  ["Firestore (Datenbank)", "https://firestore.googleapis.com/v1/projects/johns-lernwelt-f3ecc/databases/(default)/documents/families/AAAAAAAAAAAAAAAA?key=AIzaSyArqSBif2Z7hTyGey6JhVgGqJQgDkk9l2k", "cors"],
+  ["Google APIs allgemein", "https://www.googleapis.com/discovery/v1/apis", "cors"],
+  ["Firebase Realtime DB", "https://johns-lernwelt-f3ecc-default-rtdb.europe-west1.firebasedatabase.app/.json", "no-cors"],
+  ["Firebase Hosting", "https://johns-lernwelt-f3ecc.web.app/", "no-cors"],
+  ["Google Apps Script", "https://script.google.com/", "no-cors"],
+  ["GitHub API", "https://api.github.com/", "cors"],
+  ["GitHub Raw", "https://raw.githubusercontent.com/jens041182/john-lernwelt/main/README.md", "cors"],
+  ["Cloudflare Workers", "https://workers.cloudflare.com/", "no-cors"],
+  ["Supabase", "https://supabase.com/", "no-cors"],
+  ["JSONBin", "https://api.jsonbin.io/v3/b", "no-cors"],
+  ["Amazon AWS", "https://s3.amazonaws.com/", "no-cors"],
+  ["Wikipedia (Vergleich)", "https://de.wikipedia.org/", "no-cors"],
+];
+const t = document.getElementById("t");
+document.getElementById("ua").textContent = navigator.userAgent;
+for (const [name, url, mode] of tests) {
+  const tr = document.createElement("tr");
+  const a = document.createElement("td"); a.textContent = name;
+  const b = document.createElement("td"); b.textContent = "…";
+  tr.append(a, b); t.append(tr);
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 10000);
+  fetch(url, { mode, cache: "no-store", signal: ctl.signal })
+    .then(r => { b.textContent = "✔ erreichbar" + (mode === "cors" ? ` (HTTP ${r.status})` : ""); b.className = "ok"; })
+    .catch(e => { b.textContent = "✘ blockiert: " + (e.name === "AbortError" ? "Zeitüberschreitung" : e.message); b.className = "no"; })
+    .finally(() => clearTimeout(to));
+}
+</script>
+</body></html>
