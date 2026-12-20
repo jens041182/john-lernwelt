@@ -23,8 +23,8 @@ async function init() {
   // damit Kinderfilter keine fremde Skript-Adresse blockieren.
   const fs = await import("./vendor/firebase.js");
   const app = fs.initializeApp(firebaseConfig);
-  const a = fs.getAuth(app);
-  if (!a.currentUser) await fs.signInAnonymously(a);
+  // Keine Anmeldung nötig: Der 16-stellige Familien-Code ist der Schlüssel.
+  // (Der Kinderfilter auf dem Fire-Tablet blockiert die Google-Anmeldung.)
   fb = { db: fs.getFirestore(app), fs };
   return fb;
 }

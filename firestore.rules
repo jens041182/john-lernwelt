@@ -2,11 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // Ein Dokument pro Familie. Die Dokument-ID ist der 16-stellige Familien-Code,
-    // nur wer ihn kennt, kann den Spielstand lesen oder schreiben.
+    // nur wer ihn kennt, kann den Spielstand lesen oder schreiben. Ohne Anmeldung,
+    // weil der Kinderfilter auf dem Fire-Tablet die Google-Anmeldung blockiert.
     match /families/{code} {
-      allow get: if request.auth != null && code.size() == 16;
-      allow create, update: if request.auth != null
-        && code.size() == 16
+      allow get: if code.size() == 16;
+      allow create, update: if code.size() == 16
         && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
         && request.resource.data.data is string
         && request.resource.data.data.size() < 500000;
