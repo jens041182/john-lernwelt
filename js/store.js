@@ -79,6 +79,9 @@ export function setSound(on) { state.sound = !!on; save(); }
 
 export function setFamilyCode(code) { state.familyCode = code; save(); }
 
+// Zugangsschlüssel für das GitHub-Daten-Repository (nur auf diesem Gerät gespeichert)
+export function setGhToken(token) { state.ghToken = (token || "").trim(); save(); }
+
 export function totalStars() {
   return Object.values(state.devices).reduce((sum, d) => sum + (d.stars || 0), 0);
 }
@@ -145,7 +148,7 @@ export function dayStreak() {
 }
 
 export function resetProgress() {
-  const keep = { name: state.name, nameT: state.nameT, deviceId: state.deviceId, familyCode: state.familyCode, sound: state.sound };
+  const keep = { name: state.name, nameT: state.nameT, deviceId: state.deviceId, familyCode: state.familyCode, sound: state.sound, ghToken: state.ghToken };
   state = { ...emptyState(), ...keep, resetT: Date.now() };
   save();
 }

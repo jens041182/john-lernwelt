@@ -13,3 +13,12 @@ export const firebaseConfig = {
   // auf dem Fire-Tablet firestore.googleapis.com blockiert)
   databaseURL: "https://johns-lernwelt-f3ecc-default-rtdb.europe-west1.firebasedatabase.app",
 };
+
+// Spielstand-Speicher in einem privaten GitHub-Repository (wird vor Firebase genutzt,
+// weil der Amazon-Kinderfilter Firebase blockiert, GitHub aber durchlässt).
+export const githubData = {
+  owner: "jens041182",
+  repo: "john-lernwelt-daten",
+  branch: "main",
+  path: "spielstand.json",
+};

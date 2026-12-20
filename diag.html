@@ -21,6 +21,7 @@ const tests = [
   ["Firebase Hosting", "https://johns-lernwelt-f3ecc.web.app/", "no-cors"],
   ["Google Apps Script", "https://script.google.com/", "no-cors"],
   ["GitHub API", "https://api.github.com/", "cors"],
+  ["GitHub mit Schlüssel", "https://api.github.com/repos/jens041182/john-lernwelt-daten/contents/spielstand.json", "cors", "AUTH"],
   ["GitHub Raw", "https://raw.githubusercontent.com/jens041182/john-lernwelt/main/README.md", "cors"],
   ["Cloudflare Workers", "https://workers.cloudflare.com/", "no-cors"],
   ["Supabase", "https://supabase.com/", "no-cors"],
@@ -37,7 +38,8 @@ for (const [name, url, mode, method] of tests) {
   tr.append(a, b); t.append(tr);
   const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 10000);
   const opts = { mode, cache: "no-store", signal: ctl.signal };
-  if (method === "PUT") Object.assign(opts, { method, body: JSON.stringify("{}") });
+  if (method === "AUTH") opts.headers = { Authorization: "Bearer test", Accept: "application/vnd.github+json" };
+  else if (method === "PUT") Object.assign(opts, { method, body: JSON.stringify("{}") });
   else if (method) Object.assign(opts, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { data: { stringValue: "{}" }, updatedAt: { integerValue: String(Date.now()) } } }) });
   fetch(url, opts)
     .then(r => { b.textContent = "✔ erreichbar" + (mode === "cors" ? ` (HTTP ${r.status})` : ""); b.className = "ok"; })

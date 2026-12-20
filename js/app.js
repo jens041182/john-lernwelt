@@ -273,9 +273,11 @@ const views = {
     const nameInput = h("input", { class: "input", value: s.name, maxlength: 20 });
     const codeInput = h("input", { class: "input", placeholder: "XXXX-XXXX-XXXX-XXXX", autocomplete: "off" });
     const codeMsg = h("p", { class: "hint" });
+    const tokenInput = h("input", { class: "input", type: "password", placeholder: s.ghToken ? "•••••••• (eingetragen)" : "github_pat_…", autocomplete: "off" });
     const st = sync.getStatus();
     const statusText = !sync.enabled() ? "Noch nicht eingerichtet: Fortschritt wird nur auf diesem Gerät gespeichert."
       : st.status === "ok" ? `Abgeglichen${st.lastSync ? " um " + new Date(st.lastSync).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : ""}.`
+      : st.status === "schluessel" ? "Noch kein GitHub-Schlüssel eingetragen: Fortschritt wird nur auf diesem Gerät gespeichert."
       : st.status === "verbinde" ? "Verbinde …"
       : st.status === "offline" ? "Gerade offline. Der Abgleich passiert automatisch, sobald Internet da ist."
       : st.status === "fehler" ? `Abgleich fehlgeschlagen: ${st.lastError}` : "";
@@ -333,18 +335,34 @@ const views = {
         h("section", { class: "panel" },
           h("h2", {}, "Rechner und Tablet verbinden"),
           h("p", {}, statusText),
-          h("p", {}, "Familien-Code dieses Geräts:"),
-          h("div", { class: "code" }, store.formatCode(s.familyCode)),
-          h("p", { class: "hint" }, "Auf dem zweiten Gerät hier denselben Code eingeben. Der Fortschritt beider Geräte wird dabei zusammengeführt."),
-          h("div", { class: "inline" }, codeInput,
-            h("button", { class: "btn", onclick: async () => {
-              const c = store.normalizeCode(codeInput.value);
-              if (c.length !== 16) { codeMsg.textContent = "Der Code hat 16 Zeichen."; return; }
-              store.setFamilyCode(c);
-              codeMsg.textContent = "Verbunden. Gleiche ab …";
-              await sync.syncNow();
-              render();
-            } }, "Verbinden")),
+          sync.mode() === "github" ? [
+            h("p", { class: "hint" }, s.ghToken
+              ? "GitHub-Schlüssel ist auf diesem Gerät eingetragen. Auf beiden Geräten muss derselbe Schlüssel stehen."
+              : "Trag hier den GitHub-Schlüssel ein (beginnt mit github_pat_). Auf beiden Geräten derselbe Schlüssel."),
+            h("div", { class: "inline" }, tokenInput,
+              h("button", { class: "btn", onclick: async () => {
+                const t = tokenInput.value.trim();
+                if (!t) { codeMsg.textContent = "Bitte den Schlüssel einfügen."; return; }
+                store.setGhToken(t);
+                codeMsg.textContent = "Gespeichert. Gleiche ab …";
+                await sync.syncNow();
+                render();
+              } }, "Speichern")),
+            s.ghToken ? h("button", { class: "btn", onclick: () => { store.setGhToken(""); render(); } }, "Schlüssel entfernen") : null,
+          ] : [
+            h("p", {}, "Familien-Code dieses Geräts:"),
+            h("div", { class: "code" }, store.formatCode(s.familyCode)),
+            h("p", { class: "hint" }, "Auf dem zweiten Gerät hier denselben Code eingeben. Der Fortschritt beider Geräte wird dabei zusammengeführt."),
+            h("div", { class: "inline" }, codeInput,
+              h("button", { class: "btn", onclick: async () => {
+                const c = store.normalizeCode(codeInput.value);
+                if (c.length !== 16) { codeMsg.textContent = "Der Code hat 16 Zeichen."; return; }
+                store.setFamilyCode(c);
+                codeMsg.textContent = "Verbunden. Gleiche ab …";
+                await sync.syncNow();
+                render();
+              } }, "Verbinden")),
+          ],
           codeMsg,
           sync.enabled() ? h("button", { class: "btn", onclick: async () => { await sync.syncNow(); render(); } }, "🔄 Jetzt abgleichen") : null,
         ),

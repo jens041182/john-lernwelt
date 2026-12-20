@@ -1,18 +1,22 @@
-// Abgleich des Spielstands über die REST-Schnittstelle von Firebase
-// (kein SDK, keine Anmeldung: Der Kinderfilter auf dem Fire-Tablet blockiert
-// die Google-Anmeldung und firestore.googleapis.com).
-// Bevorzugt: Realtime Database, Eintrag families/{Familien-Code} = JSON-Text.
-// Sonst: Firestore, Dokument families/{Familien-Code} mit { data, updatedAt }.
-import { firebaseConfig } from "./config.js";
+// Abgleich des Spielstands zwischen Rechner und Tablet.
+//
+// Hauptweg: eine Datei in einem privaten GitHub-Repository (config.js → githubData).
+// Der Amazon-Kinderfilter auf dem Fire-Tablet blockiert Firebase-Adressen,
+// lässt api.github.com aber durch. Zugang über einen Schlüssel (Fine-grained Token),
+// der nur für dieses Repo gilt und pro Gerät im Elternbereich eingetragen wird.
+//
+// Ersatzweg ohne GitHub-Konfiguration: Firebase Realtime Database (databaseURL),
+// Eintrag families/{Familien-Code}.
+import { firebaseConfig, githubData } from "./config.js";
 import * as store from "./store.js";
 
-let status = "aus";   // aus | verbinde | ok | offline | fehler
+let status = "aus";   // aus | schluessel | verbinde | ok | offline | fehler
 let lastError = "";
 let timer = null;
 const listeners = new Set();
 
-const useRtdb = () => !!firebaseConfig.databaseURL;
-export const enabled = () => useRtdb() || !!(firebaseConfig.apiKey && firebaseConfig.projectId);
+export const mode = () => (githubData && githubData.repo ? "github" : firebaseConfig.databaseURL ? "rtdb" : "aus");
+export const enabled = () => mode() !== "aus";
 export const getStatus = () => ({ status, lastError, lastSync: store.get().lastSync });
 export function onStatus(fn) { listeners.add(fn); }
 function setStatus(s, err = "") {
@@ -20,88 +24,117 @@ function setStatus(s, err = "") {
   for (const fn of listeners) fn(getStatus());
 }
 
-function docUrl(code, params = {}) {
-  const base = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/families/${code}`;
-  const q = new URLSearchParams({ key: firebaseConfig.apiKey, ...params });
-  return `${base}?${q}`;
+// Schlüsselreihenfolge vereinheitlichen, um unnötige Schreibvorgänge zu erkennen
+function canonical(v) {
+  if (Array.isArray(v)) return v.map(canonical);
+  if (v && typeof v === "object") {
+    return Object.fromEntries(Object.keys(v).sort().filter((k) => v[k] !== undefined).map((k) => [k, canonical(v[k])]));
+  }
+  return v;
+}
+const same = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+
+// ---------- GitHub ----------
+function b64encode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function b64decode(b64) {
+  const bin = atob(b64.replace(/\s/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
 }
 
-// --- Realtime Database: einfache Anfragen ohne Zusatz-Header (kein CORS-Preflight).
-// Gleichzeitige Schreibvorgänge sind unkritisch: Jedes Gerät behält seine eigenen
-// Werte lokal und führt sie beim nächsten Abgleich wieder zusammen.
-function rtdbUrl(code) {
-  return `${firebaseConfig.databaseURL.replace(/\/$/, "")}/families/${code}.json`;
+function ghUrl() {
+  const { owner, repo, path } = githubData;
+  return `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+}
+function ghHeaders() {
+  return {
+    Authorization: `Bearer ${store.get().ghToken}`,
+    Accept: "application/vnd.github+json",
+  };
 }
 
-async function rtdbRead(code) {
-  const res = await fetch(rtdbUrl(code), { cache: "no-store" });
+async function ghRead() {
+  const res = await fetch(`${ghUrl()}?ref=${githubData.branch || "main"}&t=${Date.now()}`, { headers: ghHeaders(), cache: "no-store" });
+  if (res.status === 404) return { data: null, sha: undefined };
+  if (res.status === 401) throw new Error("Der GitHub-Schlüssel ist ungültig oder abgelaufen.");
+  if (res.status === 403) throw new Error("Der GitHub-Schlüssel hat keinen Zugriff auf das Daten-Repository.");
   if (!res.ok) throw new Error(`Lesen fehlgeschlagen (HTTP ${res.status})`);
-  const text = await res.json(); // null, wenn noch nichts gespeichert ist
-  try { return text ? JSON.parse(text) : null; } catch { return null; }
-}
-
-async function rtdbWrite(code, shared) {
-  const res = await fetch(rtdbUrl(code), { method: "PUT", body: JSON.stringify(JSON.stringify(shared)) });
-  if (!res.ok) throw new Error(`Speichern fehlgeschlagen (HTTP ${res.status})`);
-}
-
-// --- Firestore
-async function readRemote(code) {
-  const res = await fetch(docUrl(code), { cache: "no-store" });
-  if (res.status === 404) return { data: null, updateTime: null };
-  if (!res.ok) throw new Error(`Lesen fehlgeschlagen (HTTP ${res.status})`);
-  const doc = await res.json();
+  const file = await res.json();
   let data = null;
-  try { data = JSON.parse(doc.fields?.data?.stringValue || "null"); } catch { data = null; }
-  return { data, updateTime: doc.updateTime };
+  try { data = JSON.parse(b64decode(file.content || "")); } catch { data = null; }
+  return { data, sha: file.sha };
 }
 
-// Schreibt nur, wenn das Dokument seit dem Lesen unverändert ist (sonst neuer Versuch)
-async function writeRemote(code, shared, updateTime) {
-  const pre = updateTime ? { "currentDocument.updateTime": updateTime } : { "currentDocument.exists": "false" };
-  const res = await fetch(docUrl(code, pre), {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ fields: {
-      data: { stringValue: JSON.stringify(shared) },
-      updatedAt: { integerValue: String(Date.now()) },
-    } }),
+async function ghWrite(shared, sha) {
+  const res = await fetch(ghUrl(), {
+    method: "PUT",
+    headers: { ...ghHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: `Spielstand ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
+      content: b64encode(JSON.stringify(shared, null, 1)),
+      branch: githubData.branch || "main",
+      ...(sha ? { sha } : {}),
+    }),
   });
   if (res.ok) return true;
-  if (res.status === 400 || res.status === 409 || res.status === 412) return false; // jemand war schneller
+  if (res.status === 409 || res.status === 422) return false; // anderes Gerät war schneller
+  if (res.status === 401 || res.status === 403) throw new Error("Der GitHub-Schlüssel darf nicht schreiben (Berechtigung „Contents: Read and write“ nötig).");
   throw new Error(`Speichern fehlgeschlagen (HTTP ${res.status})`);
 }
 
+async function syncGithub() {
+  if (!store.get().ghToken) { setStatus("schluessel"); return false; }
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const remote = await ghRead();
+    const merged = store.sharedPart(store.merge(store.get(), remote.data));
+    if (remote.data && same(merged, remote.data)) {
+      store.applyShared(merged); // nichts Neues für GitHub
+      return true;
+    }
+    if (await ghWrite(merged, remote.sha)) { store.applyShared(merged); return true; }
+  }
+  throw new Error("Zu viele gleichzeitige Änderungen, bitte gleich nochmal versuchen.");
+}
+
+// ---------- Realtime Database (Ersatzweg) ----------
+function rtdbUrl(code) {
+  return `${firebaseConfig.databaseURL.replace(/\/$/, "")}/families/${code}.json`;
+}
+async function syncRtdb() {
+  const code = store.get().familyCode;
+  const res = await fetch(rtdbUrl(code), { cache: "no-store" });
+  if (!res.ok) throw new Error(`Lesen fehlgeschlagen (HTTP ${res.status})`);
+  const text = await res.json();
+  let remote = null;
+  try { remote = text ? JSON.parse(text) : null; } catch { remote = null; }
+  const merged = store.sharedPart(store.merge(store.get(), remote));
+  const put = await fetch(rtdbUrl(code), { method: "PUT", body: JSON.stringify(JSON.stringify(merged)) });
+  if (!put.ok) throw new Error(`Speichern fehlgeschlagen (HTTP ${put.status})`);
+  store.applyShared(merged);
+  return true;
+}
+
+// ---------- Ablauf ----------
 async function syncOnce() {
   if (!enabled()) { setStatus("aus"); return false; }
+  if (mode() === "github" && !store.get().ghToken) { setStatus("schluessel"); return false; }
   if (!navigator.onLine) { setStatus("offline"); return false; }
   setStatus("verbinde");
   try {
-    const code = store.get().familyCode;
-    if (useRtdb()) {
-      const remote = await rtdbRead(code);
-      const merged = store.sharedPart(store.merge(store.get(), remote));
-      await rtdbWrite(code, merged);
-      store.applyShared(merged);
-      setStatus("ok");
-      return true;
-    }
-    for (let attempt = 0; attempt < 4; attempt++) {
-      const remote = await readRemote(code);
-      const merged = store.sharedPart(store.merge(store.get(), remote.data));
-      if (await writeRemote(code, merged, remote.updateTime)) {
-        store.applyShared(merged);
-        setStatus("ok");
-        return true;
-      }
-    }
-    throw new Error("Zu viele gleichzeitige Änderungen, bitte gleich nochmal versuchen");
+    const ok = mode() === "github" ? await syncGithub() : await syncRtdb();
+    if (ok) setStatus("ok");
+    return ok;
   } catch (e) {
     console.warn("Abgleich fehlgeschlagen", e);
     const msg = String((e && e.message) || e);
-    const blocked = /Failed to fetch|NetworkError|Load failed/i.test(msg);
-    setStatus(navigator.onLine ? "fehler" : "offline",
-      blocked ? "Keine Verbindung zur Datenbank (vielleicht vom Kinderfilter blockiert)" : msg);
+    const blocked = /Failed to fetch|NetworkError|Load failed|Connection failed/i.test(msg);
+    setStatus(navigator.onLine ? "fehler" : "offline", blocked ? "Keine Verbindung (vielleicht vom Kinderfilter blockiert)." : msg);
     return false;
   }
 }
@@ -132,6 +165,5 @@ export function start() {
   window.addEventListener("online", () => scheduleSync(500));
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") scheduleSync(500);
-    else syncNow();
   });
 }
