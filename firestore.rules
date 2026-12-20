@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Ein Dokument pro Familie. Die Dokument-ID ist der 16-stellige Familien-Code,
+    // nur wer ihn kennt, kann den Spielstand lesen oder schreiben.
+    match /families/{code} {
+      allow get: if request.auth != null && code.size() == 16;
+      allow create, update: if request.auth != null
+        && code.size() == 16
+        && request.resource.data.keys().hasOnly(['data', 'updatedAt'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 500000;
+      allow list, delete: if false;
+    }
+  }
+}

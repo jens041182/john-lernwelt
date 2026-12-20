@@ -1,0 +1,166 @@
+{
+  "id": "weltreligionen",
+  "title": "Weltreise der Religionen",
+  "subject": "Ethik, Klasse 3",
+  "icon": "🌍",
+  "sections": [
+    {
+      "id": "allgemein", "title": "Rund um die Welt", "icon": "🌍", "color": "#4aa3df",
+      "stickers": [
+        {"emoji": "🌍", "name": "Weltkugel"},
+        {"emoji": "🧭", "name": "Kompass"},
+        {"emoji": "🤝", "name": "Miteinander"},
+        {"emoji": "🏆", "name": "Weltreise-Pokal"}
+      ]
+    },
+    {
+      "id": "christentum", "title": "Christentum", "icon": "✝️", "color": "#e05a47",
+      "stickers": [
+        {"emoji": "✝️", "name": "Kreuz"},
+        {"emoji": "🐟", "name": "Ichthys-Fisch"},
+        {"emoji": "📖", "name": "Bibel"},
+        {"emoji": "⛪", "name": "Kirche"}
+      ]
+    },
+    {
+      "id": "judentum", "title": "Judentum", "icon": "✡️", "color": "#3a6fd8",
+      "stickers": [
+        {"emoji": "✡️", "name": "Davidstern"},
+        {"emoji": "📜", "name": "Thora-Rolle"},
+        {"emoji": "🕯️", "name": "Leuchter (Menora)"},
+        {"emoji": "🕍", "name": "Synagoge"}
+      ]
+    },
+    {
+      "id": "islam", "title": "Islam", "icon": "☪️", "color": "#2aa56b",
+      "stickers": [
+        {"emoji": "☪️", "name": "Mondsichel mit Stern"},
+        {"emoji": "📗", "name": "Koran"},
+        {"emoji": "🕋", "name": "Kaaba in Mekka"},
+        {"emoji": "🕌", "name": "Moschee"}
+      ]
+    },
+    {
+      "id": "hinduismus", "title": "Hinduismus", "icon": "🕉️", "color": "#f0a020",
+      "stickers": [
+        {"emoji": "🕉️", "name": "Om"},
+        {"emoji": "🙏", "name": "Gebetshaltung"},
+        {"emoji": "🪔", "name": "Öllampe"},
+        {"emoji": "🛕", "name": "Hindu-Tempel"}
+      ]
+    },
+    {
+      "id": "buddhismus", "title": "Buddhismus", "icon": "☸️", "color": "#9b59b6",
+      "stickers": [
+        {"emoji": "☸️", "name": "Dharma-Rad"},
+        {"emoji": "📿", "name": "Gebetskette"},
+        {"emoji": "🧘", "name": "Meditation"},
+        {"emoji": "🪷", "name": "Lotusblüte"}
+      ]
+    }
+  ],
+  "questions": [
+    {"id": "a1", "section": "allgemein", "type": "mc", "prompt": "Wie viele große Weltreligionen hast du kennengelernt?", "options": ["3", "5", "7"], "answer": "5", "explain": "Die fünf großen Weltreligionen sind Christentum, Judentum, Islam, Hinduismus und Buddhismus."},
+    {"id": "a2", "section": "allgemein", "type": "tf", "prompt": "Im Christentum, im Islam und im Judentum glauben die Menschen an einen Gott.", "answer": true, "explain": "Richtig! Diese drei Religionen glauben an einen Gott. Er wird aber in jeder Religion anders genannt."},
+    {"id": "a3", "section": "allgemein", "type": "tf", "prompt": "In Deutschland darf jeder Mensch glauben, woran er möchte.", "answer": true, "explain": "Richtig! Und niemand darf wegen seines Glaubens benachteiligt werden."},
+    {"id": "a4", "section": "allgemein", "type": "tf", "prompt": "Religiös sein heißt: Man vertraut darauf, dass es eine höhere Macht gibt, die man nicht sehen kann.", "answer": true, "explain": "Genau! Manche Menschen spüren diese Macht und fühlen sich von ihr beschützt."},
+    {"id": "a5", "section": "allgemein", "type": "mc", "prompt": "Welche Religion ist in Europa, Amerika und Australien am meisten verbreitet?", "options": ["Christentum", "Hinduismus", "Buddhismus"], "answer": "Christentum", "explain": "Auf der Weltkarte ist das Christentum in Europa, Amerika und Australien am weitesten verbreitet."},
+    {"id": "a6", "section": "allgemein", "type": "mc", "prompt": "In welchem Land sind die meisten Menschen Hindus?", "options": ["Indien", "Brasilien", "Kanada"], "answer": "Indien", "explain": "Der Hinduismus ist vor allem in Indien verbreitet."},
+    {"id": "a7", "section": "allgemein", "type": "mc", "prompt": "In welchem Land ist der Buddhismus stark verbreitet?", "options": ["Thailand", "Spanien", "Mexiko"], "answer": "Thailand", "explain": "Der Buddhismus ist vor allem in Südostasien verbreitet, zum Beispiel in Thailand."},
+    {"id": "a8", "section": "allgemein", "type": "mc", "prompt": "Wo ist der Islam besonders verbreitet?", "options": ["In Nordafrika und Arabien", "In Australien", "In Südamerika"], "answer": "In Nordafrika und Arabien", "explain": "Auf der Weltkarte ist der Islam vor allem in Nordafrika und Arabien verbreitet."},
+    {"id": "a9", "section": "allgemein", "type": "mc", "prompt": "In welchem Land leben besonders viele Jüdinnen und Juden?", "options": ["Israel", "China", "Indien"], "answer": "Israel", "explain": "Auf der Weltkarte ist das Judentum vor allem in Israel zu finden."},
+    {"id": "a10", "section": "allgemein", "type": "match", "prompt": "Welches Symbol gehört zu welcher Religion?", "pairs": [["✝️", "Christentum"], ["✡️", "Judentum"], ["☪️", "Islam"], ["🕉️", "Hinduismus"], ["☸️", "Buddhismus"]], "explain": "Kreuz, Davidstern, Mondsichel, Om und Dharma-Rad."},
+    {"id": "a11", "section": "allgemein", "type": "match", "prompt": "Welche Heilige Schrift gehört zu welcher Religion?", "pairs": [["Bibel", "Christentum"], ["Tanach", "Judentum"], ["Koran", "Islam"], ["Tripitaka", "Buddhismus"]], "explain": "Bibel, Tanach, Koran und Tripitaka sind Heilige Schriften."},
+    {"id": "a12", "section": "allgemein", "type": "match", "prompt": "Welches Gotteshaus gehört zu welcher Religion?", "pairs": [["Kirche", "Christentum"], ["Synagoge", "Judentum"], ["Moschee", "Islam"]], "explain": "Hindus und Buddhisten nennen ihr Gotteshaus übrigens beide „Tempel“."},
+
+    {"id": "c1", "section": "christentum", "type": "mc", "prompt": "Was ist das Hauptsymbol des Christentums?", "options": ["✝️ Kreuz", "☪️ Mondsichel", "✡️ Davidstern"], "answer": "✝️ Kreuz", "explain": "Das Kreuz ist das Hauptsymbol der Christen."},
+    {"id": "c2", "section": "christentum", "type": "mc", "prompt": "Wie heißt die Heilige Schrift der Christen?", "options": ["Bibel", "Koran", "Tanach"], "answer": "Bibel", "explain": "Die Heilige Schrift der Christen ist die Bibel."},
+    {"id": "c3", "section": "christentum", "type": "mc", "prompt": "Wie heißt das Gotteshaus der Christen?", "options": ["Kirche", "Moschee", "Synagoge"], "answer": "Kirche", "explain": "Christen feiern ihren Gottesdienst in der Kirche."},
+    {"id": "c4", "section": "christentum", "type": "mc", "visual": "🐟", "prompt": "Welches Tier ist ein Symbol der Christen?", "options": ["Fisch", "Löwe", "Elefant"], "answer": "Fisch", "explain": "Der Ichthys-Fisch ist ein altes Symbol der Christen."},
+    {"id": "c5", "section": "christentum", "type": "tf", "prompt": "Das Christentum ist heute die größte Weltreligion.", "answer": true, "explain": "Richtig! Das Christentum hat die meisten Anhänger auf der Welt."},
+    {"id": "c6", "section": "christentum", "type": "mc", "prompt": "Aus welcher Religion ist das Christentum entstanden?", "options": ["Judentum", "Islam", "Buddhismus"], "answer": "Judentum", "explain": "Die Glaubensgemeinschaft der Christen entstand aus dem Judentum."},
+    {"id": "c7", "section": "christentum", "type": "mc", "prompt": "Christen glauben an den dreifaltigen Gott: Gott Vater, Gott Sohn und …", "options": ["den Heiligen Geist", "die Heilige Schrift", "den Heiligen Abend"], "answer": "den Heiligen Geist", "explain": "Dreifaltig bedeutet: Gott Vater, Gott Sohn und der Heilige Geist sind in einem Wesen vereint."},
+    {"id": "c8", "section": "christentum", "type": "tf", "prompt": "Die ersten Christen konnten ihren Glauben ohne Angst feiern.", "answer": false, "explain": "Falsch. Für die ersten Christen war es gefährlich, denn sie wurden von den Römern verfolgt. Sie trafen sich heimlich."},
+    {"id": "c9", "section": "christentum", "type": "mc", "prompt": "Von wem wurden die ersten Christen verfolgt?", "options": ["Von den Römern", "Von den Wikingern", "Von den Ägyptern"], "answer": "Von den Römern", "explain": "Die ersten Christen wurden von den Römern verfolgt."},
+    {"id": "c10", "section": "christentum", "type": "mc", "prompt": "Wann entstanden die ersten christlichen Gemeinden?", "options": ["Vor etwa 2000 Jahren", "Vor etwa 200 Jahren", "Vor etwa 20 Jahren"], "answer": "Vor etwa 2000 Jahren", "explain": "Vor etwa 2000 Jahren, nach Jesu Tod und Auferstehung, entstanden kleine Gemeinden."},
+    {"id": "c11", "section": "christentum", "type": "mc", "prompt": "Wer ist das Oberhaupt der katholischen Kirche?", "options": ["Der Papst", "Der Kaiser", "Der Dalai Lama"], "answer": "Der Papst", "explain": "Das Oberhaupt der katholischen Kirche ist der Papst."},
+    {"id": "c12", "section": "christentum", "type": "tf", "prompt": "In der evangelischen Kirche ist ein Bischof das Oberhaupt.", "answer": true, "explain": "Richtig! Oberhaupt der evangelischen Kirche ist ein Bischof."},
+    {"id": "c13", "section": "christentum", "type": "mc", "prompt": "Mit welchem Mann kam es zur Trennung in die katholische und die evangelische Kirche?", "options": ["Martin Luther", "Sankt Martin", "Mohammed"], "answer": "Martin Luther", "explain": "Mit Martin Luther kam es vor etwa 500 Jahren zur Trennung in katholische und evangelische Kirche."},
+    {"id": "c14", "section": "christentum", "type": "mc", "prompt": "In welche zwei Kirchen teilten sich die Christen ab dem Jahr 1000?", "options": ["Katholisch und orthodox", "Katholisch und evangelisch", "Evangelisch und orthodox"], "answer": "Katholisch und orthodox", "explain": "Ab 1000 n. Chr. teilten sich die Christen in die katholische und die orthodoxe Kirche. Die evangelische Kirche kam erst 500 Jahre später dazu."},
+    {"id": "c15", "section": "christentum", "type": "mc", "prompt": "Wo ist das Christentum vor allem verbreitet?", "options": ["In Europa, Nord- und Südamerika", "Nur in Indien", "Nur in Thailand"], "answer": "In Europa, Nord- und Südamerika", "explain": "Die Gemeinden breiteten sich auf der ganzen Welt aus, vor allem in Europa, Nord- und Südamerika."},
+
+    {"id": "j1", "section": "judentum", "type": "mc", "prompt": "Was ist das Symbol des Judentums?", "options": ["✡️ Davidstern", "✝️ Kreuz", "☸️ Dharma-Rad"], "answer": "✡️ Davidstern", "explain": "Der Davidstern ist das Symbol des Judentums."},
+    {"id": "j2", "section": "judentum", "type": "mc", "prompt": "Wie nennen Jüdinnen und Juden ihren Gott?", "options": ["Jahwe", "Allah", "Brahma"], "answer": "Jahwe", "explain": "Jüdinnen und Juden nennen ihren Gott „Jahwe“."},
+    {"id": "j3", "section": "judentum", "type": "mc", "prompt": "Wie heißt das Gotteshaus der Jüdinnen und Juden?", "options": ["Synagoge", "Moschee", "Tempel"], "answer": "Synagoge", "explain": "Das jüdische Gotteshaus ist die Synagoge."},
+    {"id": "j4", "section": "judentum", "type": "mc", "prompt": "Wie heißt die Heilige Schrift im Judentum?", "options": ["Tanach", "Tripitaka", "Bibel"], "answer": "Tanach", "explain": "Die Heilige Schrift der Juden und Jüdinnen heißt „Tanach“."},
+    {"id": "j5", "section": "judentum", "type": "mc", "prompt": "Wie heißt der wichtigste Teil des Tanach?", "options": ["Thora", "Koran", "Mantra"], "answer": "Thora", "explain": "Der wichtigste Teil des Tanach ist die Thora."},
+    {"id": "j6", "section": "judentum", "type": "mc", "prompt": "Was steht in der Thora?", "options": ["248 Gebote und 365 Verbote", "10 Gebote und 10 Verbote", "5 Gebote und 5 Verbote"], "answer": "248 Gebote und 365 Verbote", "explain": "Die Thora enthält 248 Gebote und 365 Verbote, zusammen 613."},
+    {"id": "j7", "section": "judentum", "type": "mc", "prompt": "Wie heißt der jüdische Ruhetag?", "options": ["Schabbat", "Ramadan", "Puja"], "answer": "Schabbat", "explain": "Der Schabbat ist der jüdische Ruhetag."},
+    {"id": "j8", "section": "judentum", "type": "mc", "prompt": "Wie viele feste Gebetszeiten haben Juden an einem normalen Tag?", "options": ["3", "5", "keine"], "answer": "3", "explain": "Juden haben drei feste Gebetszeiten, am Schabbat sind es vier."},
+    {"id": "j9", "section": "judentum", "type": "tf", "prompt": "Am Schabbat gibt es vier Gebetszeiten.", "answer": true, "explain": "Richtig! Normal sind es drei, am Schabbat vier."},
+    {"id": "j10", "section": "judentum", "type": "mc", "prompt": "Was bedeutet „Bar Mizwa“ oder „Bat Mizwa“?", "options": ["Die Aufnahme als vollwertiges Mitglied in die jüdische Gemeinde", "Ein Fastenmonat", "Ein Gebetsteppich"], "answer": "Die Aufnahme als vollwertiges Mitglied in die jüdische Gemeinde", "explain": "Mit der Bar Mizwa (Jungen) oder Bat Mizwa (Mädchen) wird man vollwertiges Mitglied der jüdischen Gemeinde."},
+    {"id": "j11", "section": "judentum", "type": "mc", "prompt": "Wie viele Gläubige müssen mindestens dabei sein, damit die wichtigsten Teile der Gebete gebetet werden?", "options": ["10", "2", "100"], "answer": "10", "explain": "Es müssen mindestens zehn Gläubige dabei sein, die ihre Bar Mizwa oder Bat Mizwa gefeiert haben."},
+    {"id": "j12", "section": "judentum", "type": "mc", "prompt": "In welche Richtung ist eine Synagoge in Deutschland ausgerichtet?", "options": ["Nach Osten", "Nach Westen", "Nach Norden"], "answer": "Nach Osten", "explain": "Synagogen in Deutschland zeigen nach Osten, in Richtung des Jerusalemer Tempelberges."},
+    {"id": "j13", "section": "judentum", "type": "mc", "prompt": "Welches ist ein wichtiges jüdisches Gebet?", "options": ["Schma Jisrael", "Salat", "Om"], "answer": "Schma Jisrael", "explain": "Wichtige jüdische Gebete sind Kaddisch, Schma Jisrael und Schmone Esre."},
+    {"id": "j14", "section": "judentum", "type": "mc", "prompt": "Was ist eine Menora?", "options": ["Ein Leuchter", "Ein Gotteshaus", "Ein Ruhetag"], "answer": "Ein Leuchter", "explain": "Die Menora ist ein Leuchter und ein wichtiger Gegenstand im Judentum."},
+    {"id": "j15", "section": "judentum", "type": "tf", "prompt": "Juden und Jüdinnen beten zu einem Gott.", "answer": true, "explain": "Richtig! Sie beten zu einem Gott, den sie Jahwe nennen."},
+    {"id": "j16", "section": "judentum", "type": "tf", "prompt": "Juden beten manchmal auch vor oder nach dem Essen.", "answer": true, "explain": "Richtig! Auch vor oder nach dem Essen oder nach dem Kauf neuer Kleidung wird manchmal gebetet."},
+
+    {"id": "i1", "section": "islam", "type": "mc", "prompt": "Was ist das Symbol des Islam?", "options": ["☪️ Mondsichel mit Stern", "✡️ Davidstern", "🕉️ Om"], "answer": "☪️ Mondsichel mit Stern", "explain": "Die Neumondsichel mit Stern ist das Symbol des Islam."},
+    {"id": "i2", "section": "islam", "type": "mc", "prompt": "Wie nennen Muslime ihren Gott?", "options": ["Allah", "Jahwe", "Vishnu"], "answer": "Allah", "explain": "Muslimas und Muslime glauben an einen Gott, den sie „Allah“ nennen."},
+    {"id": "i3", "section": "islam", "type": "mc", "prompt": "Wie nennt man die Anhänger des Islam?", "options": ["Muslime", "Musketen", "Mönche"], "answer": "Muslime", "explain": "Die Anhänger des Islam heißen Muslime und Muslimas."},
+    {"id": "i4", "section": "islam", "type": "mc", "prompt": "Wie oft am Tag beten Muslime?", "options": ["Fünfmal", "Dreimal", "Einmal"], "answer": "Fünfmal", "explain": "Muslime beten fünfmal am Tag."},
+    {"id": "i5", "section": "islam", "type": "mc", "prompt": "In welche Richtung beten Muslime?", "options": ["Richtung Mekka", "Richtung Rom", "Richtung Berlin"], "answer": "Richtung Mekka", "explain": "Gebetet wird in Richtung Mekka."},
+    {"id": "i6", "section": "islam", "type": "mc", "prompt": "In welchem Land liegt die Stadt Mekka?", "options": ["Saudi-Arabien", "Indien", "Thailand"], "answer": "Saudi-Arabien", "explain": "Mekka ist eine Stadt in Saudi-Arabien."},
+    {"id": "i7", "section": "islam", "type": "mc", "prompt": "Wie heißt das Gotteshaus der Muslime?", "options": ["Moschee", "Kirche", "Synagoge"], "answer": "Moschee", "explain": "Das Gotteshaus der Muslime heißt Moschee."},
+    {"id": "i8", "section": "islam", "type": "mc", "prompt": "Wie heißt die Heilige Schrift der Muslime?", "options": ["Koran", "Bibel", "Tanach"], "answer": "Koran", "explain": "Die Heilige Schrift der Muslime ist der Koran."},
+    {"id": "i9", "section": "islam", "type": "mc", "prompt": "Wie heißt der Religionsstifter des Islam?", "options": ["Mohammed", "Buddha", "Moses"], "answer": "Mohammed", "explain": "Der Religionsstifter des Islam heißt Mohammed."},
+    {"id": "i10", "section": "islam", "type": "tf", "prompt": "Mohammed wurde von einem Erzengel Gottes zum Propheten berufen.", "answer": true, "explain": "Richtig! Ein Erzengel berief Mohammed zum Propheten."},
+    {"id": "i11", "section": "islam", "type": "mc", "prompt": "Wie heißt der Fastenmonat der Muslime?", "options": ["Ramadan", "Komoran", "Schabbat"], "answer": "Ramadan", "explain": "Der Fastenmonat heißt Ramadan."},
+    {"id": "i12", "section": "islam", "type": "mc", "prompt": "An welchem Tag beten die Gläubigen gemeinsam in der Moschee?", "options": ["Freitag", "Sonntag", "Montag"], "answer": "Freitag", "explain": "Jeden Freitag beten die Gläubigen gemeinsam in der Moschee."},
+    {"id": "i13", "section": "islam", "type": "mc", "prompt": "Was machen Muslime zuerst, bevor sie beten?", "options": ["Eine rituelle Waschung", "Ein Lied singen", "Etwas essen"], "answer": "Eine rituelle Waschung", "explain": "Zuerst gibt es eine rituelle Waschung, dann werden die Schuhe ausgezogen."},
+    {"id": "i14", "section": "islam", "type": "tf", "prompt": "In der Moschee behält man im Gebetsraum die Schuhe an.", "answer": false, "explain": "Falsch. Die Schuhe werden vor dem Gebetsraum ausgezogen."},
+    {"id": "i15", "section": "islam", "type": "mc", "prompt": "Wovor verbeugen sich die Gläubigen beim Gebet?", "options": ["Vor einem Gebetsteppich", "Vor einem Kreuz", "Vor einer Buddha-Statue"], "answer": "Vor einem Gebetsteppich", "explain": "Die Gläubigen verbeugen sich vor einem Gebetsteppich, knien sich hin und berühren den Boden mit dem Kopf."},
+    {"id": "i16", "section": "islam", "type": "mc", "prompt": "Das Gebet heißt „Salat“. Was bedeutet das?", "options": ["Eine Verbindung haben", "Gemüse essen", "Ruhetag"], "answer": "Eine Verbindung haben", "explain": "„Salat“ bedeutet „eine Verbindung haben“. Im Gebet fühlen sich die Gläubigen direkt mit Gott verbunden."},
+    {"id": "i17", "section": "islam", "type": "mc", "visual": "🕋", "prompt": "Wo steht die Kaaba?", "options": ["In Mekka", "In Rom", "In Jerusalem"], "answer": "In Mekka", "explain": "Die Kaaba steht in Mekka."},
+
+    {"id": "h1", "section": "hinduismus", "type": "mc", "prompt": "Was ist das Symbol des Hinduismus?", "options": ["🕉️ Om", "☪️ Mondsichel", "✝️ Kreuz"], "answer": "🕉️ Om", "explain": "Das Zeichen für die heilige Silbe „Om“ ist das Symbol des Hinduismus."},
+    {"id": "h2", "section": "hinduismus", "type": "mc", "prompt": "Wie heißt das Gotteshaus der Hindus?", "options": ["Tempel", "Puja", "Moschee"], "answer": "Tempel", "explain": "Das Gotteshaus der Hindus ist der Tempel."},
+    {"id": "h3", "section": "hinduismus", "type": "tf", "prompt": "„Puja“ ist das Gotteshaus der Hindus.", "answer": false, "explain": "Falsch! Das Gotteshaus heißt Tempel. Eine „Puja“ ist eine Verehrungszeremonie, die im Tempel stattfindet."},
+    {"id": "h4", "section": "hinduismus", "type": "mc", "prompt": "Was ist eine „Puja“?", "options": ["Eine Verehrungszeremonie", "Ein Gotteshaus", "Ein Gott"], "answer": "Eine Verehrungszeremonie", "explain": "Pujas sind Verehrungszeremonien. Sie finden im Tempel statt."},
+    {"id": "h5", "section": "hinduismus", "type": "tf", "prompt": "Hindus glauben an einen einzigen Gott.", "answer": false, "explain": "Falsch. Hindus glauben an viele verschiedene Gottheiten."},
+    {"id": "h6", "section": "hinduismus", "type": "mc", "prompt": "Wie nennt man den Glauben an viele Götter?", "options": ["Polytheismus", "Meditation", "Dreifaltigkeit"], "answer": "Polytheismus", "explain": "Der Glaube an viele Gottheiten heißt Polytheismus."},
+    {"id": "h7", "section": "hinduismus", "type": "mc", "prompt": "Welcher Gott gilt als Schöpfer der Welt?", "options": ["Brahma", "Vishnu", "Shiva"], "answer": "Brahma", "explain": "Brahma gilt als Schöpfer der Welt."},
+    {"id": "h8", "section": "hinduismus", "type": "mc", "prompt": "Welcher Gott gilt als Erhalter der Welt?", "options": ["Vishnu", "Brahma", "Shiva"], "answer": "Vishnu", "explain": "Vishnu gilt als Erhalter der Welt."},
+    {"id": "h9", "section": "hinduismus", "type": "mc", "prompt": "Welcher Gott gilt als Zerstörer der Welt?", "options": ["Shiva", "Vishnu", "Brahma"], "answer": "Shiva", "explain": "Shiva gilt als Zerstörer der Welt."},
+    {"id": "h10", "section": "hinduismus", "type": "match", "prompt": "Welcher Gott hat welche Aufgabe?", "pairs": [["Brahma", "Schöpfer"], ["Vishnu", "Erhalter"], ["Shiva", "Zerstörer"]], "explain": "Brahma erschafft, Vishnu erhält und Shiva zerstört die Welt."},
+    {"id": "h11", "section": "hinduismus", "type": "mc", "prompt": "Was ist ein „Mantra“?", "options": ["Ein freies Gebet, die heilige Silbe Om oder ein Spruch aus den Heiligen Schriften", "Ein Gebetsteppich", "Ein Tempel"], "answer": "Ein freies Gebet, die heilige Silbe Om oder ein Spruch aus den Heiligen Schriften", "explain": "Beim Gebet sprechen viele Hindus ein Mantra."},
+    {"id": "h12", "section": "hinduismus", "type": "mc", "prompt": "Ein „Ashram“ ist so ähnlich wie …", "options": ["ein Kloster", "eine Schule", "ein Spielplatz"], "answer": "ein Kloster", "explain": "Ashrams sind ähnlich wie Klöster im Christentum. Auch dort wird gebetet."},
+    {"id": "h13", "section": "hinduismus", "type": "tf", "prompt": "Hindus haben feste Gebetszeiten.", "answer": false, "explain": "Falsch. Es gibt keine festen Gebetszeiten oder Regeln. Man kann immer und überall zu den Göttern sprechen."},
+    {"id": "h14", "section": "hinduismus", "type": "mc", "prompt": "Was machen viele Hindus beim Gebet mit ihren Händen?", "options": ["Handflächen aneinanderlegen und zur Stirn führen", "In die Hände klatschen", "Die Hände auf den Boden legen"], "answer": "Handflächen aneinanderlegen und zur Stirn führen", "explain": "Viele Hindus legen die Handflächen aneinander und führen sie zur Stirn."},
+    {"id": "h15", "section": "hinduismus", "type": "mc", "prompt": "Wie viele Heilige Schriften gibt es im Hinduismus?", "options": ["4", "1", "10"], "answer": "4", "explain": "Im Hinduismus gibt es vier Heilige Schriften."},
+    {"id": "h16", "section": "hinduismus", "type": "tf", "prompt": "Hindus beten auch zu Hause in einer Gebetsecke.", "answer": true, "explain": "Richtig! Hindus beten im Tempel, zu Hause in Gebetsecken oder im Ashram."},
+
+    {"id": "b1", "section": "buddhismus", "type": "mc", "prompt": "Was ist das Symbol des Buddhismus?", "options": ["☸️ Dharma-Rad", "✡️ Davidstern", "☪️ Mondsichel"], "answer": "☸️ Dharma-Rad", "explain": "Das Dharma-Rad ist das Symbol des Buddhismus."},
+    {"id": "b2", "section": "buddhismus", "type": "mc", "prompt": "Wie heißt der Religionsstifter des Buddhismus?", "options": ["Buddha", "Bulli", "Bumo"], "answer": "Buddha", "explain": "Der Religionsstifter heißt Buddha."},
+    {"id": "b3", "section": "buddhismus", "type": "mc", "prompt": "Was bedeutet der Name „Buddha“?", "options": ["Der Erwachte oder der Erleuchtete", "Der Starke", "Der König"], "answer": "Der Erwachte oder der Erleuchtete", "explain": "„Buddha“ heißt „der Erwachte“ oder „der Erleuchtete“."},
+    {"id": "b4", "section": "buddhismus", "type": "mc", "prompt": "Wie heißt die Heilige Schrift des Buddhismus?", "options": ["Tripitaka", "Tanach", "Koran"], "answer": "Tripitaka", "explain": "Die Heilige Schrift des Buddhismus heißt Tripitaka."},
+    {"id": "b5", "section": "buddhismus", "type": "mc", "prompt": "Wie nennt man ein buddhistisches Gotteshaus?", "options": ["Tempel", "Kirche", "Synagoge"], "answer": "Tempel", "explain": "Buddhistische Gotteshäuser nennt man „Tempel“."},
+    {"id": "b6", "section": "buddhismus", "type": "tf", "prompt": "Buddhisten verehren Buddha als Gott.", "answer": false, "explain": "Falsch. Buddha wird als sehr weiser Mensch verehrt, aber er gilt nicht als Gott."},
+    {"id": "b7", "section": "buddhismus", "type": "mc", "prompt": "An wie viele Gottheiten richten Buddhisten ihr Gebet?", "options": ["An keine", "An eine", "An viele"], "answer": "An keine", "explain": "Buddhistinnen und Buddhisten haben keine Gottheiten."},
+    {"id": "b8", "section": "buddhismus", "type": "mc", "prompt": "Was steht im Mittelpunkt des Buddhismus?", "options": ["Die vier edlen Wahrheiten", "Die drei achtsamen Wege", "Die acht meditierbaren Bücher"], "answer": "Die vier edlen Wahrheiten", "explain": "Im Mittelpunkt des Buddhismus stehen die vier edlen Wahrheiten."},
+    {"id": "b9", "section": "buddhismus", "type": "mc", "prompt": "Wer ist das politische und geistige Oberhaupt?", "options": ["Der Dalai Lama", "Der Dharma", "Die Dahlia"], "answer": "Der Dalai Lama", "explain": "Das Oberhaupt ist der Dalai Lama."},
+    {"id": "b10", "section": "buddhismus", "type": "mc", "prompt": "Wie heißt der Austritt aus dem Kreislauf von Geburt und Tod?", "options": ["Nirwana", "Siddharta", "Gautama"], "answer": "Nirwana", "explain": "Den Austritt aus dem Kreislauf von Geburt und Tod nennt man Nirwana."},
+    {"id": "b11", "section": "buddhismus", "type": "mc", "prompt": "Buddhisten glauben an die Wiedergeburt. Was bedeutet das?", "options": ["Nach dem Tod wird man wieder geboren", "Man hat jedes Jahr Geburtstag", "Man lebt für immer"], "answer": "Nach dem Tod wird man wieder geboren", "explain": "Wiedergeburt (Reinkarnation) heißt: Nach dem Tod wird man in einem neuen Leben wieder geboren."},
+    {"id": "b12", "section": "buddhismus", "type": "mc", "visual": "📿", "prompt": "Aus wie vielen Perlen besteht die buddhistische Gebetskette?", "options": ["108", "10", "1000"], "answer": "108", "explain": "Die Gebetskette hat 108 Perlen und eine Quaste."},
+    {"id": "b13", "section": "buddhismus", "type": "mc", "prompt": "Wofür stehen die 108 Perlen der Gebetskette?", "options": ["Für die 108 Bände der Lehre Buddhas", "Für 108 Götter", "Für 108 Tempel"], "answer": "Für die 108 Bände der Lehre Buddhas", "explain": "Die Perlen stehen für die 108 Bände der Lehre Buddhas."},
+    {"id": "b14", "section": "buddhismus", "type": "tf", "prompt": "Im Buddhismus wird mehr meditiert als gebetet.", "answer": true, "explain": "Richtig! Weil das Entwickeln des eigenen Geistes im Vordergrund steht, wird viel meditiert."},
+    {"id": "b15", "section": "buddhismus", "type": "mc", "prompt": "Was sieht man in den meisten buddhistischen Gebetshallen?", "options": ["Buddha-Statuen und ein Buddha-Auge", "Ein großes Kreuz", "Eine Menora"], "answer": "Buddha-Statuen und ein Buddha-Auge", "explain": "In den meisten Gebetshallen gibt es Buddha-Statuen und ein an die Wand gemaltes Buddha-Auge."},
+    {"id": "b16", "section": "buddhismus", "type": "mc", "prompt": "Wie viele Grundregeln hast du im Buddhismus gelernt?", "options": ["5", "10", "3"], "answer": "5", "explain": "Es gibt fünf Grundregeln."},
+    {"id": "b17", "section": "buddhismus", "type": "mc", "prompt": "Ergänze die 1. Grundregel: „Ich zerstöre und verletze kein …“", "options": ["Lebewesen", "Spielzeug", "Buch"], "answer": "Lebewesen", "explain": "1. Grundregel: Ich zerstöre und verletze kein Lebewesen."},
+    {"id": "b18", "section": "buddhismus", "type": "mc", "prompt": "Welcher Satz ist eine buddhistische Grundregel?", "options": ["Ich stehle nichts.", "Ich bete fünfmal am Tag.", "Ich esse kein Gemüse."], "answer": "Ich stehle nichts.", "explain": "2. Grundregel: Ich stehle nichts."},
+    {"id": "b19", "section": "buddhismus", "type": "tf", "prompt": "Eine Grundregel lautet: „Ich gehe keine Beziehung ohne echte Liebe ein.“", "answer": true, "explain": "Richtig! Das ist die 3. Grundregel."},
+    {"id": "b20", "section": "buddhismus", "type": "mc", "prompt": "Ergänze die 4. Grundregel: „Ich lüge nicht und achte auf meinen … mit anderen.“", "options": ["Umgang", "Streit", "Wettlauf"], "answer": "Umgang", "explain": "4. Grundregel: Ich lüge nicht und achte auf meinen Umgang mit anderen."},
+    {"id": "b21", "section": "buddhismus", "type": "tf", "prompt": "„Ich nehme keine Drogen.“ ist eine der fünf Grundregeln.", "answer": true, "explain": "Richtig! Das ist die 5. Grundregel."}
+  ]
+}
