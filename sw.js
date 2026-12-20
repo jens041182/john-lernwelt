@@ -1,5 +1,5 @@
 // Offline-Unterstützung: Dateien zuerst aus dem Netz, ohne Internet aus dem Cache.
-const VERSION = "lernwelt-v1.0.3";
+const VERSION = "lernwelt-v1.0.4";
 const SHELL = [
   "./",
   "index.html",

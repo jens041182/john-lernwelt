@@ -589,7 +589,14 @@ async function main() {
 }
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  // Kommt eine neue Version an, einmal automatisch neu laden (nicht mitten im Quiz).
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;
+    if (current?.view === "quiz") window.addEventListener("popstate", () => location.reload(), { once: true });
+    else location.reload();
+  });
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").then((r) => r.update()).catch(() => {}));
 }
 
 main();
