@@ -10,6 +10,8 @@
 <script>
 const tests = [
   ["Firestore (Datenbank)", "https://firestore.googleapis.com/v1/projects/johns-lernwelt-f3ecc/databases/(default)/documents/families/AAAAAAAAAAAAAAAA?key=AIzaSyArqSBif2Z7hTyGey6JhVgGqJQgDkk9l2k", "cors"],
+  ["Firestore lesen (vorhanden)", "https://firestore.googleapis.com/v1/projects/johns-lernwelt-f3ecc/databases/(default)/documents/families/TESTTESTTESTTEST?key=AIzaSyArqSBif2Z7hTyGey6JhVgGqJQgDkk9l2k", "cors"],
+  ["Firestore schreiben", "https://firestore.googleapis.com/v1/projects/johns-lernwelt-f3ecc/databases/(default)/documents/families/DIAGTESTDIAGTEST?key=AIzaSyArqSBif2Z7hTyGey6JhVgGqJQgDkk9l2k", "cors", "PATCH"],
   ["Firestore, Variante 2", "https://firestore.googleapis.com/v1/projects/johns-lernwelt-f3ecc/databases/%28default%29/documents/families/AAAAAAAAAAAAAAAA?key=AIzaSyArqSBif2Z7hTyGey6JhVgGqJQgDkk9l2k", "cors"],
   ["Firestore, Variante 3", "https://firestore.googleapis.com/v1/projects/johns-lernwelt-f3ecc/databases/-default-/documents/families/AAAAAAAAAAAAAAAA?key=AIzaSyArqSBif2Z7hTyGey6JhVgGqJQgDkk9l2k", "cors"],
   ["Firestore, Variante 4", "https://firestore.googleapis.com/", "no-cors"],
@@ -27,13 +29,15 @@ const tests = [
 ];
 const t = document.getElementById("t");
 document.getElementById("ua").textContent = navigator.userAgent;
-for (const [name, url, mode] of tests) {
+for (const [name, url, mode, method] of tests) {
   const tr = document.createElement("tr");
   const a = document.createElement("td"); a.textContent = name;
   const b = document.createElement("td"); b.textContent = "…";
   tr.append(a, b); t.append(tr);
   const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 10000);
-  fetch(url, { mode, cache: "no-store", signal: ctl.signal })
+  const opts = { mode, cache: "no-store", signal: ctl.signal };
+  if (method) Object.assign(opts, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { data: { stringValue: "{}" }, updatedAt: { integerValue: String(Date.now()) } } }) });
+  fetch(url, opts)
     .then(r => { b.textContent = "✔ erreichbar" + (mode === "cors" ? ` (HTTP ${r.status})` : ""); b.className = "ok"; })
     .catch(e => { b.textContent = "✘ blockiert: " + (e.name === "AbortError" ? "Zeitüberschreitung" : e.message); b.className = "no"; })
     .finally(() => clearTimeout(to));
