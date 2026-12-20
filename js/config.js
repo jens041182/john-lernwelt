@@ -9,4 +9,7 @@ export const firebaseConfig = {
   storageBucket: "johns-lernwelt-f3ecc.firebasestorage.app",
   messagingSenderId: "910307207084",
   appId: "1:910307207084:web:2c1f4bf98534d8dcd93c09",
+  // Realtime Database (wird statt Firestore genutzt, weil der Kinderfilter
+  // auf dem Fire-Tablet firestore.googleapis.com blockiert)
+  databaseURL: "https://johns-lernwelt-f3ecc-default-rtdb.europe-west1.firebasedatabase.app",
 };

@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "families": {
+      "$code": {
+        ".read": "$code.length === 16",
+        ".write": "$code.length === 16 && newData.isString() && newData.val().length < 500000"
+      }
+    }
+  }
+}

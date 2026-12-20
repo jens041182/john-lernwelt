@@ -16,7 +16,8 @@ const tests = [
   ["Firestore, Variante 3", "https://firestore.googleapis.com/v1/projects/johns-lernwelt-f3ecc/databases/-default-/documents/families/AAAAAAAAAAAAAAAA?key=AIzaSyArqSBif2Z7hTyGey6JhVgGqJQgDkk9l2k", "cors"],
   ["Firestore, Variante 4", "https://firestore.googleapis.com/", "no-cors"],
   ["Google APIs allgemein", "https://www.googleapis.com/discovery/v1/apis", "cors"],
-  ["Firebase Realtime DB", "https://johns-lernwelt-f3ecc-default-rtdb.europe-west1.firebasedatabase.app/.json", "no-cors"],
+  ["Realtime DB lesen", "https://johns-lernwelt-f3ecc-default-rtdb.europe-west1.firebasedatabase.app/families/DIAGTESTDIAGTEST.json", "cors"],
+  ["Realtime DB schreiben", "https://johns-lernwelt-f3ecc-default-rtdb.europe-west1.firebasedatabase.app/families/DIAGTESTDIAGTEST.json", "cors", "PUT"],
   ["Firebase Hosting", "https://johns-lernwelt-f3ecc.web.app/", "no-cors"],
   ["Google Apps Script", "https://script.google.com/", "no-cors"],
   ["GitHub API", "https://api.github.com/", "cors"],
@@ -36,7 +37,8 @@ for (const [name, url, mode, method] of tests) {
   tr.append(a, b); t.append(tr);
   const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 10000);
   const opts = { mode, cache: "no-store", signal: ctl.signal };
-  if (method) Object.assign(opts, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { data: { stringValue: "{}" }, updatedAt: { integerValue: String(Date.now()) } } }) });
+  if (method === "PUT") Object.assign(opts, { method, body: JSON.stringify("{}") });
+  else if (method) Object.assign(opts, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { data: { stringValue: "{}" }, updatedAt: { integerValue: String(Date.now()) } } }) });
   fetch(url, opts)
     .then(r => { b.textContent = "✔ erreichbar" + (mode === "cors" ? ` (HTTP ${r.status})` : ""); b.className = "ok"; })
     .catch(e => { b.textContent = "✘ blockiert: " + (e.name === "AbortError" ? "Zeitüberschreitung" : e.message); b.className = "no"; })
