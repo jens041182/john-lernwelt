@@ -3,7 +3,6 @@
 import { firebaseConfig } from "./config.js";
 import * as store from "./store.js";
 
-const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 let fb = null;        // geladene SDK-Funktionen + db
 let status = "aus";   // aus | verbinde | ok | offline | fehler
 let lastError = "";
@@ -20,20 +19,31 @@ function setStatus(s, err = "") {
 
 async function init() {
   if (fb) return fb;
-  const [{ initializeApp }, auth, fs] = await Promise.all([
-    import(SDK + "firebase-app.js"),
-    import(SDK + "firebase-auth.js"),
-    import(SDK + "firebase-firestore.js"),
-  ]);
-  const app = initializeApp(firebaseConfig);
-  const a = auth.getAuth(app);
-  if (!a.currentUser) await auth.signInAnonymously(a);
+  // Firebase liegt gebündelt in der App (js/vendor/firebase.js),
+  // damit Kinderfilter keine fremde Skript-Adresse blockieren.
+  const fs = await import("./vendor/firebase.js");
+  const app = fs.initializeApp(firebaseConfig);
+  const a = fs.getAuth(app);
+  if (!a.currentUser) await fs.signInAnonymously(a);
   fb = { db: fs.getFirestore(app), fs };
   return fb;
 }
 
 // Lokalen und entfernten Stand zusammenführen und beidseitig speichern.
+// Läuft schon ein Abgleich, wird danach genau ein weiterer angehängt.
+let running = null;
+let again = false;
 export async function syncNow() {
+  if (running) { again = true; return running; }
+  running = (async () => {
+    let ok;
+    do { again = false; ok = await syncOnce(); } while (again);
+    return ok;
+  })();
+  try { return await running; } finally { running = null; }
+}
+
+async function syncOnce() {
   if (!enabled()) { setStatus("aus"); return false; }
   if (!navigator.onLine) { setStatus("offline"); return false; }
   setStatus("verbinde");

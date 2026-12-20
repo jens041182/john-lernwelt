@@ -1,5 +1,5 @@
-// Offline-Unterstützung: App-Dateien aus dem Cache, Themen immer zuerst frisch aus dem Netz.
-const VERSION = "lernwelt-v1.0.1";
+// Offline-Unterstützung: Dateien zuerst aus dem Netz, ohne Internet aus dem Cache.
+const VERSION = "lernwelt-v1.0.2";
 const SHELL = [
   "./",
   "index.html",
@@ -10,6 +10,7 @@ const SHELL = [
   "js/sync.js",
   "js/sound.js",
   "js/config.js",
+  "js/vendor/firebase.js",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "topics/index.json",
@@ -41,15 +42,6 @@ async function networkFirst(req) {
   }
 }
 
-async function staleWhileRevalidate(req) {
-  const cache = await caches.open(VERSION);
-  const hit = await cache.match(req, { ignoreSearch: true });
-  const fresh = fetch(req).then((res) => {
-    if (res.ok || res.type === "opaque") cache.put(req, res.clone());
-    return res;
-  }).catch(() => hit);
-  return hit || fresh;
-}
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
@@ -57,9 +49,6 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   // Firebase-Datenbank und Anmeldung nie aus dem Cache
   if (url.hostname.includes("googleapis.com") || url.hostname.includes("firebaseio.com")) return;
-  if (url.pathname.includes("/topics/") || req.mode === "navigate") {
-    e.respondWith(networkFirst(req));
-  } else if (url.origin === location.origin || url.hostname === "www.gstatic.com") {
-    e.respondWith(staleWhileRevalidate(req));
-  }
+  // Eigene Dateien immer zuerst frisch laden (Updates kommen sofort an), offline aus dem Cache.
+  if (url.origin === location.origin) e.respondWith(networkFirst(req));
 });
