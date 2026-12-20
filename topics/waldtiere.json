@@ -1,0 +1,1166 @@
+{
+ "id": "waldtiere",
+ "title": "Tiere im Wald",
+ "subject": "HSU, Klasse 3",
+ "icon": "🌲",
+ "sections": [
+  {
+   "id": "wald",
+   "title": "Rund um den Wald",
+   "icon": "🌲",
+   "color": "#2e8b57",
+   "stickers": [
+    {
+     "emoji": "🌲",
+     "name": "Tanne"
+    },
+    {
+     "emoji": "🍄",
+     "name": "Pilz"
+    },
+    {
+     "emoji": "🌰",
+     "name": "Kastanie"
+    },
+    {
+     "emoji": "🏆",
+     "name": "Waldpokal"
+    }
+   ]
+  },
+  {
+   "id": "specht",
+   "title": "Buntspecht",
+   "icon": "🐦",
+   "color": "#d64541",
+   "stickers": [
+    {
+     "emoji": "🐦",
+     "name": "Buntspecht"
+    },
+    {
+     "emoji": "🪵",
+     "name": "Baumstamm"
+    },
+    {
+     "emoji": "🥜",
+     "name": "Erdnuss"
+    },
+    {
+     "emoji": "🌻",
+     "name": "Sonnenblume"
+    }
+   ]
+  },
+  {
+   "id": "ameise",
+   "title": "Ameise",
+   "icon": "🐜",
+   "color": "#b5651d",
+   "stickers": [
+    {
+     "emoji": "🐜",
+     "name": "Ameise"
+    },
+    {
+     "emoji": "🥚",
+     "name": "Ameisen-Ei"
+    },
+    {
+     "emoji": "🍂",
+     "name": "Blatt"
+    },
+    {
+     "emoji": "🏰",
+     "name": "Ameisenhaufen"
+    }
+   ]
+  },
+  {
+   "id": "eichhoernchen",
+   "title": "Eichhörnchen",
+   "icon": "🐿️",
+   "color": "#e67e22",
+   "stickers": [
+    {
+     "emoji": "🐿️",
+     "name": "Eichhörnchen"
+    },
+    {
+     "emoji": "🌰",
+     "name": "Eichel"
+    },
+    {
+     "emoji": "🥜",
+     "name": "Nuss"
+    },
+    {
+     "emoji": "🌳",
+     "name": "Baumwipfel"
+    }
+   ]
+  },
+  {
+   "id": "fuchs",
+   "title": "Fuchs",
+   "icon": "🦊",
+   "color": "#f39c12",
+   "stickers": [
+    {
+     "emoji": "🦊",
+     "name": "Fuchs"
+    },
+    {
+     "emoji": "🐾",
+     "name": "Fuchsspur"
+    },
+    {
+     "emoji": "🫐",
+     "name": "Waldfrüchte"
+    },
+    {
+     "emoji": "🌙",
+     "name": "Dämmerung"
+    }
+   ]
+  },
+  {
+   "id": "igel",
+   "title": "Igel",
+   "icon": "🦔",
+   "color": "#8e6e53",
+   "stickers": [
+    {
+     "emoji": "🦔",
+     "name": "Igel"
+    },
+    {
+     "emoji": "🪱",
+     "name": "Regenwurm"
+    },
+    {
+     "emoji": "🍂",
+     "name": "Laubhaufen"
+    },
+    {
+     "emoji": "🎠",
+     "name": "Igelkarussell"
+    }
+   ]
+  },
+  {
+   "id": "wildschwein",
+   "title": "Wildschwein",
+   "icon": "🐗",
+   "color": "#6d4c41",
+   "stickers": [
+    {
+     "emoji": "🐗",
+     "name": "Wildschwein"
+    },
+    {
+     "emoji": "🌰",
+     "name": "Eichel"
+    },
+    {
+     "emoji": "🍄",
+     "name": "Pilz"
+    },
+    {
+     "emoji": "🐽",
+     "name": "Rüssel"
+    }
+   ]
+  },
+  {
+   "id": "hirsch",
+   "title": "Hirsch und Reh",
+   "icon": "🦌",
+   "color": "#a0522d",
+   "stickers": [
+    {
+     "emoji": "🦌",
+     "name": "Hirsch"
+    },
+    {
+     "emoji": "🌿",
+     "name": "Gras"
+    },
+    {
+     "emoji": "👑",
+     "name": "König der Wälder"
+    },
+    {
+     "emoji": "🌲",
+     "name": "Dickicht"
+    }
+   ]
+  },
+  {
+   "id": "dachs",
+   "title": "Dachs",
+   "icon": "🦡",
+   "color": "#5d6d7e",
+   "stickers": [
+    {
+     "emoji": "🦡",
+     "name": "Dachs"
+    },
+    {
+     "emoji": "🐌",
+     "name": "Schnecke"
+    },
+    {
+     "emoji": "🍎",
+     "name": "Obst"
+    },
+    {
+     "emoji": "🕳️",
+     "name": "Dachsbau"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "w1",
+   "section": "wald",
+   "type": "mc",
+   "prompt": "Wann kommen die meisten Waldtiere aus ihren Verstecken?",
+   "options": [
+    "In der Dämmerung",
+    "Am hellen Mittag",
+    "Nie"
+   ],
+   "answer": "In der Dämmerung",
+   "explain": "Die meisten Waldtiere kommen erst in der Dämmerung heraus. Tagsüber verstecken sie sich."
+  },
+  {
+   "id": "w2",
+   "section": "wald",
+   "type": "match",
+   "prompt": "Wer wohnt wo? Ordne zu.",
+   "pairs": [
+    [
+     "Eichhörnchen",
+     "Kobel"
+    ],
+    [
+     "Fuchs",
+     "Bau"
+    ],
+    [
+     "Wildschwein",
+     "Rotte"
+    ],
+    [
+     "Hirsch",
+     "Rudel"
+    ]
+   ],
+   "explain": "Das Eichhörnchen schläft im Kobel, der Fuchs im Bau. Wildschweine leben in Rotten, Hirsch-Weibchen mit ihren Jungen im Rudel."
+  },
+  {
+   "id": "w3",
+   "section": "wald",
+   "type": "match",
+   "prompt": "Wie heißen die Tierkinder? Ordne zu.",
+   "pairs": [
+    [
+     "Fuchs",
+     "Welpen"
+    ],
+    [
+     "Wildschwein",
+     "Frischlinge"
+    ],
+    [
+     "Reh",
+     "Rehkitz"
+    ]
+   ],
+   "explain": "Junge Füchse heißen Welpen, junge Wildschweine Frischlinge und junge Rehe Rehkitze."
+  },
+  {
+   "id": "w4",
+   "section": "wald",
+   "type": "mc",
+   "prompt": "Bei welchen zwei Tieren heißt das Weibchen „Fähe“?",
+   "options": [
+    "Fuchs und Dachs",
+    "Igel und Reh",
+    "Wildschwein und Hirsch"
+   ],
+   "answer": "Fuchs und Dachs",
+   "explain": "Beim Fuchs und beim Dachs heißt das Weibchen Fähe."
+  },
+  {
+   "id": "w5",
+   "section": "wald",
+   "type": "mc",
+   "prompt": "Welches Tier ist ein Pflanzenfresser?",
+   "options": [
+    "Hirsch",
+    "Fuchs",
+    "Dachs"
+   ],
+   "answer": "Hirsch",
+   "explain": "Der Hirsch frisst nur Pflanzen. Fuchs und Dachs fressen auch Tiere."
+  },
+  {
+   "id": "w6",
+   "section": "wald",
+   "type": "match",
+   "prompt": "Wer bin ich? Ordne zu.",
+   "pairs": [
+    [
+     "Ich rolle mich zu einer Stachelkugel.",
+     "Igel"
+    ],
+    [
+     "Ich suche Futter mit dem Rüssel.",
+     "Wildschwein"
+    ],
+    [
+     "Ich bin ein super Kletterer.",
+     "Eichhörnchen"
+    ],
+    [
+     "Mein Schwanz heißt Rute.",
+     "Fuchs"
+    ]
+   ],
+   "explain": "Igel, Wildschwein, Eichhörnchen und Fuchs – du kennst sie alle!"
+  },
+  {
+   "id": "w7",
+   "section": "wald",
+   "type": "match",
+   "prompt": "Wie heißen die Männchen und Weibchen? Ordne zu.",
+   "pairs": [
+    [
+     "Fuchs-Männchen",
+     "Rüde"
+    ],
+    [
+     "Wildschwein-Männchen",
+     "Keiler"
+    ],
+    [
+     "Wildschwein-Weibchen",
+     "Bache"
+    ]
+   ],
+   "explain": "Das Fuchs-Männchen heißt Rüde. Beim Wildschwein heißt das Männchen Keiler und das Weibchen Bache."
+  },
+  {
+   "id": "b1",
+   "section": "specht",
+   "type": "mc",
+   "prompt": "Was für einen Schnabel hat der Buntspecht?",
+   "options": [
+    "Einen kräftigen Meißelschnabel",
+    "Einen breiten Entenschnabel",
+    "Einen krummen Hakenschnabel"
+   ],
+   "answer": "Einen kräftigen Meißelschnabel",
+   "explain": "Mit seinem kräftigen Meißelschnabel kann der Specht ins Holz hacken."
+  },
+  {
+   "id": "b2",
+   "section": "specht",
+   "type": "mc",
+   "prompt": "Der Buntspecht hat Kletterfüße. Wie viele Zehen zeigen nach vorn?",
+   "options": [
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": "2",
+   "explain": "2 Zehen zeigen nach vorn und 2 nach hinten. So kann er gut am Baum klettern."
+  },
+  {
+   "id": "b3",
+   "section": "specht",
+   "type": "mc",
+   "prompt": "Woran erkennt man das Buntspecht-Männchen?",
+   "options": [
+    "Am roten Nackenfleck",
+    "Am gelben Bauch",
+    "Am blauen Kopf"
+   ],
+   "answer": "Am roten Nackenfleck",
+   "explain": "Nur die Männchen haben zusätzlich einen roten Fleck im Nacken."
+  },
+  {
+   "id": "b4",
+   "section": "specht",
+   "type": "tf",
+   "prompt": "Der Buntspecht hat ein schwarz-weißes Gefieder und rote Federn unter dem Schwanz.",
+   "answer": true,
+   "explain": "Genau! Schwarz-weiß mit rotem Unterschwanz."
+  },
+  {
+   "id": "b5",
+   "section": "specht",
+   "type": "mc",
+   "prompt": "Wie heißt der Schwanz, mit dem sich der Specht am Baum abstützt?",
+   "options": [
+    "Stützschwanz",
+    "Rute",
+    "Ringelschwanz"
+   ],
+   "answer": "Stützschwanz",
+   "explain": "Der Specht hat einen Stützschwanz."
+  },
+  {
+   "id": "b6",
+   "section": "specht",
+   "type": "mc",
+   "prompt": "Was frisst der Buntspecht?",
+   "options": [
+    "Insekten und ihre Larven, Samen und Nüsse",
+    "Gras und Blätter",
+    "Mäuse und Fische"
+   ],
+   "answer": "Insekten und ihre Larven, Samen und Nüsse",
+   "explain": "Er frisst Insekten und ihre Larven, Samen und Nüsse. Im Winter auch Fettfutter."
+  },
+  {
+   "id": "b7",
+   "section": "specht",
+   "type": "tf",
+   "prompt": "Der Buntspecht ist sehr selten und stark gefährdet.",
+   "answer": false,
+   "explain": "Falsch! Der Buntspecht ist nicht gefährdet. Man sieht ihn an vielen Orten."
+  },
+  {
+   "id": "b8",
+   "section": "specht",
+   "type": "mc",
+   "prompt": "Was mag der Buntspecht im Winter an der Futterstelle besonders gern?",
+   "options": [
+    "Erdnüsse und Meisenknödel",
+    "Fisch und Fleisch",
+    "Gras und Heu"
+   ],
+   "answer": "Erdnüsse und Meisenknödel",
+   "explain": "Besonders beliebt sind Erdnüsse, Sonnenblumenkerne und Meisenknödel."
+  },
+  {
+   "id": "b9",
+   "section": "specht",
+   "type": "mc",
+   "prompt": "Wie groß ist ein Buntspecht ungefähr?",
+   "options": [
+    "20 bis 24 Zentimeter",
+    "2 bis 4 Zentimeter",
+    "1 Meter"
+   ],
+   "answer": "20 bis 24 Zentimeter",
+   "explain": "Der Buntspecht ist 20 bis 24 Zentimeter lang."
+  },
+  {
+   "id": "b10",
+   "section": "specht",
+   "type": "tf",
+   "prompt": "Der Buntspecht lebt nur im Nadelwald.",
+   "answer": false,
+   "explain": "Falsch! Er lebt in Laub-, Misch- und Nadelwäldern, in Parks und auch in Gärten."
+  },
+  {
+   "id": "m1",
+   "section": "ameise",
+   "type": "mc",
+   "prompt": "Womit beginnt das Leben einer Ameise?",
+   "options": [
+    "Mit einem Ei",
+    "Mit einer Puppe",
+    "Mit einer Raupe"
+   ],
+   "answer": "Mit einem Ei",
+   "explain": "Zuerst gibt es ein Ei."
+  },
+  {
+   "id": "m2",
+   "section": "ameise",
+   "type": "mc",
+   "prompt": "Was schlüpft aus dem Ameisen-Ei?",
+   "options": [
+    "Eine Larve",
+    "Eine fertige Ameise",
+    "Ein Käfer"
+   ],
+   "answer": "Eine Larve",
+   "explain": "Aus dem Ei schlüpft eine Larve."
+  },
+  {
+   "id": "m3",
+   "section": "ameise",
+   "type": "mc",
+   "prompt": "Was wird aus der Larve?",
+   "options": [
+    "Eine Puppe",
+    "Ein Ei",
+    "Ein Schmetterling"
+   ],
+   "answer": "Eine Puppe",
+   "explain": "Die Larve wird zur Puppe. Sie liegt in einer Hülle, dem Kokon."
+  },
+  {
+   "id": "m4",
+   "section": "ameise",
+   "type": "mc",
+   "prompt": "Welche Reihenfolge stimmt?",
+   "options": [
+    "Ei, Larve, Puppe, Ameise",
+    "Larve, Ei, Ameise, Puppe",
+    "Puppe, Ei, Larve, Ameise"
+   ],
+   "answer": "Ei, Larve, Puppe, Ameise",
+   "explain": "Ei, Larve, Puppe und dann ist die Ameise fertig."
+  },
+  {
+   "id": "m5",
+   "section": "ameise",
+   "type": "mc",
+   "prompt": "Aus wie vielen Teilen besteht der Körper einer Ameise?",
+   "options": [
+    "3",
+    "2",
+    "5"
+   ],
+   "answer": "3",
+   "explain": "Kopf, Brust und Hinterleib."
+  },
+  {
+   "id": "m6",
+   "section": "ameise",
+   "type": "match",
+   "prompt": "Was gehört zum Körper der Ameise? Ordne zu.",
+   "pairs": [
+    [
+     "vorne",
+     "Kopf"
+    ],
+    [
+     "in der Mitte",
+     "Brust"
+    ],
+    [
+     "hinten",
+     "Hinterleib"
+    ]
+   ],
+   "explain": "Vorne der Kopf, in der Mitte die Brust, hinten der Hinterleib."
+  },
+  {
+   "id": "m7",
+   "section": "ameise",
+   "type": "mc",
+   "prompt": "Wie viele Beine hat eine Ameise?",
+   "options": [
+    "6",
+    "4",
+    "8"
+   ],
+   "answer": "6",
+   "explain": "Ameisen sind Insekten und haben 6 Beine."
+  },
+  {
+   "id": "m8",
+   "section": "ameise",
+   "type": "tf",
+   "prompt": "Ameisen haben am Kopf zwei Fühler.",
+   "answer": true,
+   "explain": "Richtig! Mit den Fühlern tasten und riechen sie."
+  },
+  {
+   "id": "m9",
+   "section": "ameise",
+   "type": "tf",
+   "prompt": "Ameisen sind sehr stark. Sie können viel mehr tragen, als sie selbst wiegen.",
+   "answer": true,
+   "explain": "Richtig! Eine Ameise kann ein Vielfaches von ihrem eigenen Gewicht tragen."
+  },
+  {
+   "id": "m10",
+   "section": "ameise",
+   "type": "tf",
+   "prompt": "Ameisen sind wichtig für den Wald.",
+   "answer": true,
+   "explain": "Richtig! Zum Beispiel tragen sie Pflanzensamen weiter."
+  },
+  {
+   "id": "m11",
+   "section": "ameise",
+   "type": "mc",
+   "prompt": "Wie leben Ameisen?",
+   "options": [
+    "Zusammen in einem großen Volk",
+    "Ganz allein",
+    "Immer nur zu zweit"
+   ],
+   "answer": "Zusammen in einem großen Volk",
+   "explain": "Ameisen leben in großen Gruppen zusammen."
+  },
+  {
+   "id": "m12",
+   "section": "ameise",
+   "type": "mc",
+   "prompt": "Womit verständigen sich Ameisen?",
+   "options": [
+    "Mit Duftstoffen",
+    "Mit lautem Bellen",
+    "Mit Pfeifen"
+   ],
+   "answer": "Mit Duftstoffen",
+   "explain": "Ameisen „sprechen“ mit Duftstoffen."
+  },
+  {
+   "id": "e1",
+   "section": "eichhoernchen",
+   "type": "mc",
+   "prompt": "Wie nennt man das Eichhörnchen noch?",
+   "options": [
+    "Baumhörnchen",
+    "Waldmaus",
+    "Nusshase"
+   ],
+   "answer": "Baumhörnchen",
+   "explain": "Es lebt in Bäumen und heißt deshalb auch Baumhörnchen."
+  },
+  {
+   "id": "e2",
+   "section": "eichhoernchen",
+   "type": "mc",
+   "prompt": "Wie heißt das Nest des Eichhörnchens? Lies genau!",
+   "options": [
+    "Kobel",
+    "Kebel",
+    "Kabel",
+    "Kobal"
+   ],
+   "answer": "Kobel",
+   "explain": "Das kugelförmige Nest heißt Kobel."
+  },
+  {
+   "id": "e3",
+   "section": "eichhoernchen",
+   "type": "mc",
+   "prompt": "Welche Farbe hat das Fell des Eichhörnchens im Sommer?",
+   "options": [
+    "Fuchsrot",
+    "Grün",
+    "Schwarz-weiß"
+   ],
+   "answer": "Fuchsrot",
+   "explain": "Im Sommer ist das Fell fuchsrot."
+  },
+  {
+   "id": "e4",
+   "section": "eichhoernchen",
+   "type": "tf",
+   "prompt": "Im Winter ist das Fell grau. Der Bauch bleibt immer weiß.",
+   "answer": true,
+   "explain": "Richtig! Nur der Bauch ist immer weiß."
+  },
+  {
+   "id": "e5",
+   "section": "eichhoernchen",
+   "type": "mc",
+   "prompt": "Was haben das Eichhörnchen und eine Katze gemeinsam?",
+   "options": [
+    "Die Schnurrhaare",
+    "Die Stacheln",
+    "Die Federn"
+   ],
+   "answer": "Die Schnurrhaare",
+   "explain": "Das Eichhörnchen hat Schnurrhaare wie eine Katze."
+  },
+  {
+   "id": "e6",
+   "section": "eichhoernchen",
+   "type": "mc",
+   "prompt": "Wie weit kann das Eichhörnchen springen?",
+   "options": [
+    "Bis zu drei Meter",
+    "Drei Zentimeter",
+    "Drei Millimeter"
+   ],
+   "answer": "Bis zu drei Meter",
+   "explain": "Es springt bis zu drei Meter weit zum nächsten Ast."
+  },
+  {
+   "id": "e7",
+   "section": "eichhoernchen",
+   "type": "mc",
+   "prompt": "Womit stößt sich das Eichhörnchen beim Sprung ab?",
+   "options": [
+    "Mit den kräftigen Hinterläufen",
+    "Mit dem Schwanz",
+    "Mit den Ohren"
+   ],
+   "answer": "Mit den kräftigen Hinterläufen",
+   "explain": "Hinterläufe sind die hinteren Beine."
+  },
+  {
+   "id": "e8",
+   "section": "eichhoernchen",
+   "type": "mc",
+   "prompt": "Wie viele Junge bringt das Eichhörnchen zur Welt?",
+   "options": [
+    "Drei bis sieben",
+    "Immer nur eins",
+    "Zwanzig"
+   ],
+   "answer": "Drei bis sieben",
+   "explain": "Im Kobel bringt es drei bis sieben Junge zur Welt."
+  },
+  {
+   "id": "e9",
+   "section": "eichhoernchen",
+   "type": "mc",
+   "prompt": "Was frisst das Eichhörnchen am liebsten?",
+   "options": [
+    "Zapfensamen, Eicheln und Nüsse",
+    "Gras und Heu",
+    "Fische"
+   ],
+   "answer": "Zapfensamen, Eicheln und Nüsse",
+   "explain": "Manchmal frisst es auch Vogeleier und Jungvögel."
+  },
+  {
+   "id": "e10",
+   "section": "eichhoernchen",
+   "type": "tf",
+   "prompt": "Das Eichhörnchen hat an den Ohrenspitzen kleine Haarbüschel wie ein Pinsel.",
+   "answer": true,
+   "explain": "Richtig! Das sieht man besonders gut."
+  },
+  {
+   "id": "e11",
+   "section": "eichhoernchen",
+   "type": "tf",
+   "prompt": "Das Eichhörnchen gehört zu den Nagetieren.",
+   "answer": true,
+   "explain": "Richtig! Es hat spitze Nagezähne."
+  },
+  {
+   "id": "e12",
+   "section": "eichhoernchen",
+   "type": "mc",
+   "prompt": "Wo baut das Eichhörnchen sein Nest?",
+   "options": [
+    "Oben im Baumwipfel",
+    "In einem Bau unter der Erde",
+    "Im Teich"
+   ],
+   "answer": "Oben im Baumwipfel",
+   "explain": "Es baut sein Nest aus Zweigen und Ästen oben im Baum. Innen polstert es das Nest mit Gras, Blättern, Moos und Haaren aus."
+  },
+  {
+   "id": "f1",
+   "section": "fuchs",
+   "type": "mc",
+   "prompt": "Wie heißt das Fuchs-Männchen?",
+   "options": [
+    "Rüde",
+    "Keiler",
+    "Kater"
+   ],
+   "answer": "Rüde",
+   "explain": "Das Männchen heißt Rüde."
+  },
+  {
+   "id": "f2",
+   "section": "fuchs",
+   "type": "mc",
+   "prompt": "Wie heißt das Fuchs-Weibchen?",
+   "options": [
+    "Fähe",
+    "Bache",
+    "Henne"
+   ],
+   "answer": "Fähe",
+   "explain": "Das Weibchen heißt Fähe."
+  },
+  {
+   "id": "f3",
+   "section": "fuchs",
+   "type": "mc",
+   "prompt": "Wie heißen die Jungen vom Fuchs?",
+   "options": [
+    "Welpen",
+    "Frischlinge",
+    "Küken"
+   ],
+   "answer": "Welpen",
+   "explain": "Junge Füchse heißen Welpen."
+  },
+  {
+   "id": "f4",
+   "section": "fuchs",
+   "type": "mc",
+   "prompt": "Wie heißt der Schwanz des Fuchses?",
+   "options": [
+    "Rute",
+    "Kobel",
+    "Rüssel"
+   ],
+   "answer": "Rute",
+   "explain": "Der Schwanz des Fuchses heißt Rute."
+  },
+  {
+   "id": "f5",
+   "section": "fuchs",
+   "type": "tf",
+   "prompt": "Der Fuchs ist ein Allesfresser.",
+   "answer": true,
+   "explain": "Richtig! Er frisst Mäuse, Junghasen, Vogeleier, Insekten und Waldfrüchte."
+  },
+  {
+   "id": "f6",
+   "section": "fuchs",
+   "type": "tf",
+   "prompt": "Der Fuchs kommt am hellen Mittag aus seinem Bau.",
+   "answer": false,
+   "explain": "Falsch! Er kommt erst in der Dämmerung heraus. Tagsüber versteckt er sich im Bau."
+  },
+  {
+   "id": "f7",
+   "section": "fuchs",
+   "type": "mc",
+   "prompt": "Zu welchen Tieren gehört der Fuchs?",
+   "options": [
+    "Zu den Raubtieren",
+    "Zu den Nagetieren",
+    "Zu den Vögeln"
+   ],
+   "answer": "Zu den Raubtieren",
+   "explain": "Der Fuchs ist ein Raubtier."
+  },
+  {
+   "id": "i1",
+   "section": "igel",
+   "type": "mc",
+   "prompt": "Was macht der Igel, wenn er in Gefahr ist?",
+   "options": [
+    "Er rollt sich zu einem stacheligen Ball zusammen",
+    "Er klettert auf einen Baum",
+    "Er springt ins Wasser"
+   ],
+   "answer": "Er rollt sich zu einem stacheligen Ball zusammen",
+   "explain": "So kann er sich gut verteidigen."
+  },
+  {
+   "id": "i2",
+   "section": "igel",
+   "type": "mc",
+   "prompt": "Was ist die größte Gefahr für den Igel?",
+   "options": [
+    "Autos",
+    "Regen",
+    "Eichhörnchen"
+   ],
+   "answer": "Autos",
+   "explain": "Vor Autos ist der Igel leider nicht sicher."
+  },
+  {
+   "id": "i3",
+   "section": "igel",
+   "type": "mc",
+   "prompt": "Wie nennt man die Paarung der Igel?",
+   "options": [
+    "Igelkarussell",
+    "Igeltanz",
+    "Igelrennen"
+   ],
+   "answer": "Igelkarussell",
+   "explain": "Das heißt wirklich Igelkarussell!"
+  },
+  {
+   "id": "i4",
+   "section": "igel",
+   "type": "tf",
+   "prompt": "Der Igel hält einen Winterschlaf.",
+   "answer": true,
+   "explain": "Richtig! Im Winter ist er nicht aktiv."
+  },
+  {
+   "id": "i5",
+   "section": "igel",
+   "type": "tf",
+   "prompt": "Der Igel ist ein nachtaktiver Einzelgänger.",
+   "answer": true,
+   "explain": "Richtig! Tagsüber versteckt er sich gut."
+  },
+  {
+   "id": "i6",
+   "section": "igel",
+   "type": "mc",
+   "prompt": "Was frisst der Igel am liebsten?",
+   "options": [
+    "Regenwürmer, Mäuse oder Eier",
+    "Nüsse und Zapfen",
+    "Gras und Heu"
+   ],
+   "answer": "Regenwürmer, Mäuse oder Eier",
+   "explain": "Am liebsten frisst er Regenwürmer, Mäuse oder Eier."
+  },
+  {
+   "id": "i7",
+   "section": "igel",
+   "type": "tf",
+   "prompt": "Der Igel kann gut hören und gut riechen.",
+   "answer": true,
+   "explain": "Richtig! Er hat einen guten Gehör- und Geruchssinn."
+  },
+  {
+   "id": "s1",
+   "section": "wildschwein",
+   "type": "mc",
+   "prompt": "Wie heißt das Wildschwein-Männchen?",
+   "options": [
+    "Keiler",
+    "Rüde",
+    "Bock"
+   ],
+   "answer": "Keiler",
+   "explain": "Das Männchen heißt Keiler."
+  },
+  {
+   "id": "s2",
+   "section": "wildschwein",
+   "type": "mc",
+   "prompt": "Wie heißt das Wildschwein-Weibchen?",
+   "options": [
+    "Bache",
+    "Fähe",
+    "Kuh"
+   ],
+   "answer": "Bache",
+   "explain": "Das Weibchen heißt Bache."
+  },
+  {
+   "id": "s3",
+   "section": "wildschwein",
+   "type": "mc",
+   "prompt": "Wie heißen die Jungen vom Wildschwein?",
+   "options": [
+    "Frischlinge",
+    "Welpen",
+    "Kitze"
+   ],
+   "answer": "Frischlinge",
+   "explain": "Die Jungen heißen Frischlinge."
+  },
+  {
+   "id": "s4",
+   "section": "wildschwein",
+   "type": "mc",
+   "prompt": "Wie heißt eine Gruppe von Wildschweinen?",
+   "options": [
+    "Rotte",
+    "Rudel",
+    "Schwarm"
+   ],
+   "answer": "Rotte",
+   "explain": "Wildschweine sind Gruppentiere und leben in Rotten."
+  },
+  {
+   "id": "s5",
+   "section": "wildschwein",
+   "type": "tf",
+   "prompt": "Wildschweine fressen Pflanzen und auch Fleisch. Sie sind Allesfresser.",
+   "answer": true,
+   "explain": "Richtig!"
+  },
+  {
+   "id": "s6",
+   "section": "wildschwein",
+   "type": "mc",
+   "prompt": "Womit sucht das Wildschwein im Boden nach Futter?",
+   "options": [
+    "Mit seinem Rüssel",
+    "Mit seinen Pfoten",
+    "Mit seinem Schwanz"
+   ],
+   "answer": "Mit seinem Rüssel",
+   "explain": "Mit der rüsselförmigen Schnauze wühlt es im Boden."
+  },
+  {
+   "id": "s7",
+   "section": "wildschwein",
+   "type": "mc",
+   "prompt": "Was frisst das Wildschwein zum Beispiel?",
+   "options": [
+    "Eicheln, Bucheckern und Pilze",
+    "Nur Gras",
+    "Nur Fisch"
+   ],
+   "answer": "Eicheln, Bucheckern und Pilze",
+   "explain": "Es frisst Eicheln, Bucheckern, Raupen, Pilze, Insekten und vieles mehr."
+  },
+  {
+   "id": "s8",
+   "section": "wildschwein",
+   "type": "tf",
+   "prompt": "Das Wildschwein ist größer als der Hirsch.",
+   "answer": false,
+   "explain": "Falsch! Das Wildschwein ist groß, aber etwas kleiner als der Hirsch."
+  },
+  {
+   "id": "h1",
+   "section": "hirsch",
+   "type": "mc",
+   "prompt": "Wie nennt man den Hirsch noch?",
+   "options": [
+    "König der Wälder",
+    "König der Lüfte",
+    "Herr der Bäume"
+   ],
+   "answer": "König der Wälder",
+   "explain": "Der Hirsch wird König der Wälder genannt."
+  },
+  {
+   "id": "h2",
+   "section": "hirsch",
+   "type": "mc",
+   "prompt": "Die Hirsch-Weibchen leben mit ihren Jungen zusammen. Wie heißt die Gruppe?",
+   "options": [
+    "Rudel",
+    "Rotte",
+    "Kobel"
+   ],
+   "answer": "Rudel",
+   "explain": "Die Gruppe heißt Rudel."
+  },
+  {
+   "id": "h3",
+   "section": "hirsch",
+   "type": "tf",
+   "prompt": "Hirsch-Männchen sind eher Einzelgänger.",
+   "answer": true,
+   "explain": "Richtig! Nur die Weibchen und die Jungen leben im Rudel."
+  },
+  {
+   "id": "h4",
+   "section": "hirsch",
+   "type": "tf",
+   "prompt": "Der Hirsch ist ein Pflanzenfresser.",
+   "answer": true,
+   "explain": "Richtig! Er frisst Pflanzen."
+  },
+  {
+   "id": "h5",
+   "section": "hirsch",
+   "type": "tf",
+   "prompt": "Der Hirsch ist sehr scheu und kommt erst in der Dämmerung heraus.",
+   "answer": true,
+   "explain": "Richtig! Wie viele Waldtiere."
+  },
+  {
+   "id": "h6",
+   "section": "hirsch",
+   "type": "mc",
+   "prompt": "Was wächst beim Rehbock jedes Jahr neu?",
+   "options": [
+    "Das Geweih",
+    "Die Stacheln",
+    "Die Rute"
+   ],
+   "answer": "Das Geweih",
+   "explain": "Reh und Hirsch werfen jedes Jahr ihr Geweih ab. Dann wächst ein neues."
+  },
+  {
+   "id": "h7",
+   "section": "hirsch",
+   "type": "mc",
+   "prompt": "Wie heißen die jungen Rehe?",
+   "options": [
+    "Rehkitze",
+    "Frischlinge",
+    "Welpen"
+   ],
+   "answer": "Rehkitze",
+   "explain": "Ein junges Reh heißt Rehkitz."
+  },
+  {
+   "id": "h8",
+   "section": "hirsch",
+   "type": "mc",
+   "prompt": "Welche zwei Tiere werfen jedes Jahr ihr Geweih ab?",
+   "options": [
+    "Reh und Hirsch",
+    "Dachs und Fuchs",
+    "Igel und Wildschwein"
+   ],
+   "answer": "Reh und Hirsch",
+   "explain": "Reh und Hirsch werfen ihr Geweih jedes Jahr ab."
+  },
+  {
+   "id": "d1",
+   "section": "dachs",
+   "type": "mc",
+   "prompt": "Zu welcher Tierfamilie gehört der Dachs?",
+   "options": [
+    "Zu den Mardern",
+    "Zu den Nagetieren",
+    "Zu den Vögeln"
+   ],
+   "answer": "Zu den Mardern",
+   "explain": "Der Dachs gehört zur Familie der Marder. Darum ist er auch ein Raubtier."
+  },
+  {
+   "id": "d2",
+   "section": "dachs",
+   "type": "tf",
+   "prompt": "Im Dachsbau leben mehrere Dachs-Familien zusammen.",
+   "answer": true,
+   "explain": "Richtig! Und der Bau wird von Generation zu Generation weitergegeben."
+  },
+  {
+   "id": "d3",
+   "section": "dachs",
+   "type": "mc",
+   "prompt": "Wie heißt das Dachs-Weibchen?",
+   "options": [
+    "Fähe",
+    "Bache",
+    "Henne"
+   ],
+   "answer": "Fähe",
+   "explain": "Wie beim Fuchs heißt das Weibchen Fähe."
+  },
+  {
+   "id": "d4",
+   "section": "dachs",
+   "type": "mc",
+   "prompt": "Was frisst der Dachs?",
+   "options": [
+    "Regenwürmer, Schnecken und Obst",
+    "Nur Gras",
+    "Nur Nüsse"
+   ],
+   "answer": "Regenwürmer, Schnecken und Obst",
+   "explain": "Er frisst Regenwürmer, Schnecken, Eidechsen, Frösche, aber auch Obst, Vogeleier und Nüsse."
+  },
+  {
+   "id": "d5",
+   "section": "dachs",
+   "type": "tf",
+   "prompt": "Die jungen Dachse kommen blind zur Welt.",
+   "answer": true,
+   "explain": "Richtig! Sie sind Nesthocker und bleiben erst einmal im Bau."
+  },
+  {
+   "id": "d6",
+   "section": "dachs",
+   "type": "tf",
+   "prompt": "Der Dachs sucht am hellen Tag nach Futter.",
+   "answer": false,
+   "explain": "Falsch! Tagsüber versteckt er sich im Bau. Erst in der Dämmerung sucht er Futter."
+  }
+ ]
+}

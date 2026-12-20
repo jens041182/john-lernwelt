@@ -1,5 +1,5 @@
 // Offline-Unterstützung: Dateien zuerst aus dem Netz, ohne Internet aus dem Cache.
-const VERSION = "lernwelt-v1.1.3";
+const VERSION = "lernwelt-v1.2.0";
 const SHELL = [
   "./",
   "index.html",
@@ -14,6 +14,7 @@ const SHELL = [
   "icons/icon-512.png",
   "topics/index.json",
   "topics/weltreligionen.json",
+  "topics/waldtiere.json",
 ];
 
 self.addEventListener("install", (e) => {

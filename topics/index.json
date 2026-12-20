@@ -1,5 +1,6 @@
 {
   "topics": [
-    {"id": "weltreligionen", "file": "topics/weltreligionen.json", "title": "Weltreise der Religionen", "icon": "🌍", "color": "#4aa3df"}
+    {"id": "weltreligionen", "file": "topics/weltreligionen.json", "title": "Weltreise der Religionen", "icon": "🌍", "color": "#4aa3df"},
+    {"id": "waldtiere", "file": "topics/waldtiere.json", "title": "Tiere im Wald", "icon": "🌲", "color": "#2e8b57"}
   ]
 }
